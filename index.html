@@ -201,9 +201,41 @@
         padding-bottom: 74px; /* Space for the floating bottom dock */
       }
     }
+
+    /* Gold Top Scroll Progress Bar */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #E11D48, #D4AF37, #F59E0B);
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+    /* Hero Showcase Slideshow Smooth Zoom */
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+    .hero-slide-active {
+      opacity: 1 !important;
+      animation: kenBurns 6s ease-out forwards;
+    }
+    /* Reveal animation for chic feel */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="arabesque-pattern antialiased text-brand-chocolate">
+  <div id="scrollProgressBar"></div>
 
   <!-- ========================================== -->
   <!-- LUXURY WELCOME INTRO SPLASH ANIMATION (أنيميشن ترحيبي راقي يحمل اسم البراند) -->
@@ -343,7 +375,7 @@
             <!-- Brand Logo Graphic (Direct Image + Local user-upload + High fidelity SVG fallback) -->
             <img id="navLogoImg" 
                  src="./assets/festival-logo.jpg" 
-                 onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791109995300.jpg', () => { this.style.display='none'; document.getElementById('svgLogoFallback').style.display='block'; })" 
+                 onerror="this.onerror=null; this.style.display='none'; document.getElementById('svgLogoFallback').style.display='block';" 
                  alt="شعار حلواني فيستيفال" 
                  class="w-full h-full object-contain transform group-hover:scale-105 transition-transform" />
             <!-- SVG Logo Fallback (Exact Royal Festival Pastry Badge) -->
@@ -377,6 +409,7 @@
         <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
           <a href="#hero" class="nav-link px-3.5 py-2 text-sm font-bold text-brand-chocolate hover:text-brand-gold transition-colors rounded-lg hover:bg-brand-amberLight/40">الرئيسية</a>
           <a href="#about" class="nav-link px-3.5 py-2 text-sm font-bold text-brand-chocolate hover:text-brand-gold transition-colors rounded-lg hover:bg-brand-amberLight/40">من نحن</a>
+          <a href="#offers" class="nav-link px-3.5 py-2 text-sm font-bold text-brand-berry hover:text-brand-berryDark transition-colors rounded-lg hover:bg-rose-50">العروض</a>
           <a href="#menu" class="nav-link px-3.5 py-2 text-sm font-bold text-brand-chocolate hover:text-brand-gold transition-colors rounded-lg hover:bg-brand-amberLight/40">المنيو والأسعار</a>
           <a href="#gallery" class="nav-link px-3.5 py-2 text-sm font-bold text-brand-chocolate hover:text-brand-gold transition-colors rounded-lg hover:bg-brand-amberLight/40">بعض منتجاتنا</a>
           <a href="#branches" class="nav-link px-3.5 py-2 text-sm font-bold text-brand-chocolate hover:text-brand-gold transition-colors rounded-lg hover:bg-brand-amberLight/40">فروعنا</a>
@@ -392,7 +425,7 @@
           </button>
 
           <!-- WhatsApp Click-to-chat Header Button -->
-          <a id="headerWhatsAppBtn" href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" 
+          <a id="headerWhatsAppBtn" href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" 
              target="_blank" 
              rel="noopener noreferrer"
              class="btn-gold-shimmer text-brand-chocolate font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 border border-brand-gold/60 shadow-md hover:shadow-gold-glow transition-all">
@@ -505,7 +538,7 @@
               <span>تصفح المنيو الشامل والأسعار</span>
             </a>
             <!-- Quick WhatsApp Delivery CTA -->
-            <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9%20%D9%85%D9%86%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84" 
+            <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9%20%D9%85%D9%86%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84" 
                target="_blank" 
                rel="noopener noreferrer"
                class="bg-brand-chocolate hover:bg-brand-brown text-white font-bold px-7 py-3.5 rounded-2xl text-base shadow-md hover:shadow-xl transition-all flex items-center gap-3 border border-brand-gold/40">
@@ -536,38 +569,44 @@
               
               <!-- Video / Cinematic Showcase Player -->
               <div class="relative aspect-[4/3] sm:aspect-square w-full bg-black overflow-hidden group" id="heroMediaContainer">
-                <!-- Video Element with autoplay loop muted preview -->
-                <video id="heroPastryVideo" autoplay loop muted playsinline poster="./assets/hero-tortes.jpg" class="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105">
-                  <source src="https://claude.ai/artifact/Szt9WoPzAuPui5Rd7XBsjb" type="video/mp4" />
-                  <!-- Fallback Image if Video doesn't load -->
-                  <img src="./assets/hero-tortes.jpg" alt="حلويات وتورت فيستيفال" class="w-full h-full object-cover" />
-                </video>
+                <!-- Chic Interactive Showcase Slideshow (Real Local High-Res Photos) -->
+                <div id="heroSlideshow" class="relative w-full h-full">
+                  <img data-slide="0" src="./assets/hero-tortes.jpg" alt="تورتات فيستيفال الفاخرة" class="hero-slide hero-slide-active absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+                  <img data-slide="1" src="./assets/oriental-platter.jpg" alt="تشكيلة الحلويات الشرقية بالسمن البلدي" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+                  <img data-slide="2" src="./assets/festival-box-ad.jpg" alt="بوكس التشكيلة الفاخرة من فيستيفال" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+                  <img data-slide="3" src="./assets/baklava-assorted.jpg" alt="بقلاوة تركي ومصري بالمكسرات الفاخرة" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+                </div>
 
                 <!-- Media Overlay Gradient -->
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-chocolate via-transparent to-black/30 pointer-events-none"></div>
 
-                <!-- Interactive Media Controls Bar -->
+                <!-- Interactive Slideshow Controls Bar -->
                 <div class="absolute top-4 right-4 flex items-center gap-2 z-20">
-                  <button id="toggleAudioBtn" onclick="toggleHeroVideoAudio(event)" class="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-brand-gold/40 flex items-center justify-center hover:bg-brand-gold hover:text-brand-chocolate transition-colors shadow-md" title="تشغيل / كتم الصوت">
-                    <i class="fa-solid fa-volume-xmark text-sm" id="audioIcon"></i>
-                  </button>
-                  <button id="togglePlayBtn" onclick="toggleHeroVideoPlay(event)" class="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-brand-gold/40 flex items-center justify-center hover:bg-brand-gold hover:text-brand-chocolate transition-colors shadow-md" title="إيقاف / تشغيل">
+                  <button id="toggleSlidePlayBtn" onclick="toggleHeroSlideshow(event)" class="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-brand-gold/40 flex items-center justify-center hover:bg-brand-gold hover:text-brand-chocolate transition-colors shadow-md" title="إيقاف / تشغيل العرض">
                     <i class="fa-solid fa-pause text-sm" id="playIcon"></i>
                   </button>
-                  <button onclick="openCinemaVideoModal(event)" class="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-brand-gold/40 flex items-center justify-center hover:bg-brand-gold hover:text-brand-chocolate transition-colors shadow-md" title="مشاهدة سينمائية مكبرة">
+                  <button onclick="openCurrentHeroSlideModal(event)" class="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md text-white border border-brand-gold/40 flex items-center justify-center hover:bg-brand-gold hover:text-brand-chocolate transition-colors shadow-md" title="تكبير الصورة">
                     <i class="fa-solid fa-expand text-xs"></i>
                   </button>
                 </div>
 
-                <!-- Floating Bottom Card on Video -->
+                <!-- Slide Indicators -->
+                <div class="absolute top-5 left-4 flex items-center gap-1.5 z-20" id="heroSlideDots">
+                  <button onclick="goToHeroSlide(0)" class="hero-dot w-6 h-2 rounded-full bg-brand-gold transition-all" aria-label="شريحة 1"></button>
+                  <button onclick="goToHeroSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="شريحة 2"></button>
+                  <button onclick="goToHeroSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="شريحة 3"></button>
+                  <button onclick="goToHeroSlide(3)" class="hero-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="شريحة 4"></button>
+                </div>
+
+                <!-- Floating Bottom Card -->
                 <div class="absolute bottom-4 inset-x-4 p-4 rounded-2xl glass-card-dark text-white z-20 flex items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
                     <div class="w-12 h-12 rounded-xl bg-brand-gold/20 border border-brand-gold flex items-center justify-center text-brand-gold text-2xl flex-shrink-0">
                       <i class="fa-solid fa-cake-candles"></i>
                     </div>
                     <div>
-                      <h2 class="font-bold text-sm sm:text-base text-brand-gold">تورتات وتشكيلات فيستيفال</h2>
-                      <p class="text-xs text-white/80">لوتس، شوكولاتة، فستق، فواكه، كراميل طازجة</p>
+                      <h2 id="heroSlideTitle" class="font-bold text-sm sm:text-base text-brand-gold">تورتات وتشكيلات فيستيفال</h2>
+                      <p id="heroSlideSub" class="text-xs text-white/80">لوتس، شوكولاتة، فستق، فواكه، كراميل طازجة</p>
                     </div>
                   </div>
                   <a href="#gallery" class="px-3 py-1.5 rounded-lg bg-brand-berry text-white text-xs font-bold hover:bg-brand-berryDark transition-colors whitespace-nowrap">
@@ -580,7 +619,7 @@
               <div class="p-3 bg-brand-chocolate/95 border-t border-brand-gold/30 grid grid-cols-3 gap-2">
                 <div onclick="switchHeroMedia('tortes')" class="cursor-pointer group rounded-xl overflow-hidden border border-brand-gold/40 hover:border-brand-gold transition-all relative">
                   <img src="./assets/hero-tortes.jpg" 
-                       onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791109995309.jpg', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80')" 
+                       onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80';" 
                        alt="تورت فيستيفال" 
                        class="w-full h-16 object-cover group-hover:scale-110 transition-transform" />
                   <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] text-white font-bold group-hover:bg-black/20">تورت فاخرة</span>
@@ -588,7 +627,7 @@
 
                 <div onclick="switchHeroMedia('platter')" class="cursor-pointer group rounded-xl overflow-hidden border border-brand-gold/40 hover:border-brand-gold transition-all relative">
                   <img src="./assets/oriental-platter.jpg" 
-                       onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791110023828.jpg', 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791110023828.jpg')" 
+                       onerror="this.onerror=null; this.src='./assets/baklava-assorted.jpg';" 
                        alt="تشكيلاتنا الشرقية - مشكل شرقي فاخر" 
                        class="w-full h-16 object-cover group-hover:scale-110 transition-transform" />
                   <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] text-white font-bold group-hover:bg-black/20">تشكيلاتنا الشرقية</span>
@@ -596,7 +635,7 @@
 
                 <div onclick="switchHeroMedia('box')" class="cursor-pointer group rounded-xl overflow-hidden border border-brand-gold/40 hover:border-brand-gold transition-all relative">
                   <img src="./assets/festival-box-ad.jpg" 
-                       onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791109995292.jpg', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80')" 
+                       onerror="this.onerror=null; this.src='./assets/oriental-platter.jpg';" 
                        alt="بوكس الشرقية الفاخرة" 
                        class="w-full h-16 object-cover group-hover:scale-110 transition-transform" />
                   <span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] text-white font-bold group-hover:bg-black/20">بوكس التشكيلة</span>
@@ -678,7 +717,7 @@
                   <i class="fa-solid fa-phone-volume text-brand-chocolate"></i>
                   <span>اتصال: 01093916372</span>
                 </a>
-                <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AE%D8%A7%D8%B5" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm">
+                <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AE%D8%A7%D8%B5" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm">
                   <i class="fa-brands fa-whatsapp text-base"></i>
                   <span>واتساب الطلبات الخاصة</span>
                 </a>
@@ -742,6 +781,28 @@
   </section>
 
   <!-- ========================================== -->
+  <!-- DYNAMIC SPECIAL OFFERS SECTION (عروض فيستيفال اليومية) -->
+  <!-- ========================================== -->
+  <section id="offers" class="py-14 sm:py-20 bg-gradient-to-b from-brand-creamSoft via-white to-brand-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+        <span class="inline-flex items-center gap-2 text-xs font-black tracking-widest text-white bg-brand-berry px-4 py-1.5 rounded-full shadow-md">
+          <i class="fa-solid fa-fire text-brand-amber"></i> عروض اليوم المتجددة
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-brand-chocolate">
+          أقوى <span class="text-gold-gradient">عروض فيستيفال</span>
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          كل يوم عرض جديد على أشهى الحلويات الشرقية والتورت والدست — اطلب عرضك الآن قبل نفاد الكمية!
+        </p>
+      </div>
+      <div id="dynamicOffersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically from FestivalDB / admin panel -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
   <!-- INTERACTIVE MENU SECTION (المنيو الشامل بالأسعار) -->
   <!-- ========================================== -->
   <section id="menu" class="py-16 sm:py-24 relative">
@@ -780,7 +841,7 @@
                 onclick="switchMenuTab('oriental')" 
                 class="tab-btn active px-5 sm:px-6 py-3 rounded-2xl font-black text-xs sm:text-base border-2 border-brand-gold/40 bg-brand-chocolate text-brand-gold transition-all duration-300 flex items-center gap-2 shadow-md">
           <i class="fa-solid fa-plate-wheat"></i>
-          <span>الحلويات الشرقية (23 صنف)</span>
+          <span>الحلويات الشرقية (<span id="orientalCountBadge">23</span> صنف)</span>
         </button>
 
         <!-- Tab 2: Western & Tortes & Bakery -->
@@ -788,7 +849,7 @@
                 onclick="switchMenuTab('western')" 
                 class="tab-btn px-5 sm:px-6 py-3 rounded-2xl font-black text-xs sm:text-base border-2 border-brand-gold/40 bg-white text-brand-chocolate hover:bg-brand-amberLight/40 transition-all duration-300 flex items-center gap-2 shadow-sm">
           <i class="fa-solid fa-cake-candles text-brand-gold"></i>
-          <span>الحلويات الغربية والتورت والمخبوزات</span>
+          <span>الحلويات الغربية والتورت والجاتوه</span>
         </button>
 
         <!-- Tab 3: Canned Sweets (المعلبات والحلويات الباردة) -->
@@ -796,7 +857,7 @@
                 onclick="switchMenuTab('canned')" 
                 class="tab-btn px-5 sm:px-6 py-3 rounded-2xl font-black text-xs sm:text-base border-2 border-brand-gold/40 bg-white text-brand-chocolate hover:bg-brand-amberLight/40 transition-all duration-300 flex items-center gap-2 shadow-sm">
           <i class="fa-solid fa-box-open text-brand-amber"></i>
-          <span>المعلبات والحلويات الباردة (14 صنف)</span>
+          <span>المعلبات والحلويات الباردة (<span id="cannedCountBadge">14</span> صنف)</span>
         </button>
       </div>
 
@@ -820,7 +881,7 @@
 
       </div>
 
-      <!-- TAB 2 CONTENT: الحلويات الغربية والتورت والمخبوزات (Western & Cakes) -->
+      <!-- TAB 2 CONTENT: الحلويات الغربية والتورت والجاتوه (Western & Cakes) -->
       <div id="westernMenuContent" class="menu-tab-pane hidden space-y-12">
         
         <!-- Sub-section A: تورتات دائرية -->
@@ -872,22 +933,6 @@
             </div>
           </div>
           <div id="gateauxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <!-- Sub-section D: المخبوزات ونواشف العيد والكحك -->
-        <div class="bg-white/90 rounded-3xl p-6 sm:p-8 border border-brand-gold/30 shadow-md">
-          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-brand-gold/20">
-            <div class="w-10 h-10 rounded-xl bg-brand-gold/20 flex items-center justify-center text-brand-gold text-xl">
-              <i class="fa-solid fa-wheat-awn"></i>
-            </div>
-            <div>
-              <h3 class="text-xl sm:text-2xl font-black text-brand-chocolate">المخبوزات ونواشف الكحك والبسكويت</h3>
-              <p class="text-xs sm:text-sm text-gray-500">كحك سادة وسكر، بسكوت، سابليه فاخر، بيتي فور وغريبة دايبة بالسمن البلدي بالكيلو</p>
-            </div>
-          </div>
-          <div id="bakeryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- Populated via JS -->
           </div>
         </div>
@@ -985,7 +1030,7 @@
         <div class="glass-card-dark rounded-3xl overflow-hidden border border-brand-gold/40 shadow-xl group hover:border-brand-gold transition-all duration-300 flex flex-col justify-between">
           <div class="relative overflow-hidden aspect-[4/3] img-zoom-container">
             <img src="./assets/hero-tortes.jpg" 
-                 onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791109995309.jpg', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80')" 
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80';" 
                  alt="تشكيلات التورت المتنوعة فيستيفال" 
                  class="w-full h-full object-cover" />
             <div class="absolute top-3 right-3 bg-brand-berry text-white text-[11px] font-black px-2.5 py-1 rounded-full shadow-md">
@@ -1016,7 +1061,7 @@
         <div class="glass-card-dark rounded-3xl overflow-hidden border border-brand-gold/40 shadow-xl group hover:border-brand-gold transition-all duration-300 flex flex-col justify-between">
           <div class="relative overflow-hidden aspect-[4/3] img-zoom-container">
             <img src="./assets/oriental-platter.jpg" 
-                 onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791110023828.jpg', 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=600&auto=format&fit=crop&q=80')" 
+                 onerror="this.onerror=null; this.src='./assets/baklava-assorted.jpg';" 
                  alt="تشكيلاتنا الشرقية - طبق مشكل شرقي فاخر" 
                  class="w-full h-full object-cover" />
             <div class="absolute top-3 right-3 bg-brand-gold text-brand-chocolate text-[11px] font-black px-2.5 py-1 rounded-full shadow-md">
@@ -1047,7 +1092,7 @@
         <div class="glass-card-dark rounded-3xl overflow-hidden border border-brand-gold/40 shadow-xl group hover:border-brand-gold transition-all duration-300 flex flex-col justify-between">
           <div class="relative overflow-hidden aspect-[4/3] img-zoom-container">
             <img src="./assets/festival-box-ad.jpg" 
-                 onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791109995292.jpg', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80')" 
+                 onerror="this.onerror=null; this.src='./assets/oriental-platter.jpg';" 
                  alt="تشكيلة فاخرة من أجود الحلويات الشرقية فيستيفال" 
                  class="w-full h-full object-cover" />
             <div class="absolute top-3 right-3 bg-green-600 text-white text-[11px] font-black px-2.5 py-1 rounded-full shadow-md">
@@ -1077,13 +1122,14 @@
         <!-- Card 4: Gateaux & Eclair Deluxe -->
         <div class="glass-card-dark rounded-3xl overflow-hidden border border-brand-gold/40 shadow-xl group hover:border-brand-gold transition-all duration-300 flex flex-col justify-between">
           <div class="relative overflow-hidden aspect-[4/3] img-zoom-container">
-            
-                 alt="قطع الجاتوه والإكلير والملفيه الفاخر" 
+            <img src="https://talabat.dhmedia.io/image/talabat/MenuItems/دستة_جاتو_سوبر_لوكس638928529027607685.jpg"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&auto=format&fit=crop&q=80';"
+                 alt="قطع الجاتوه والإكلير والملفيه الفاخر"
                  class="w-full h-full object-cover" />
             <div class="absolute top-3 right-3 bg-brand-amber text-brand-chocolate text-[11px] font-black px-2.5 py-1 rounded-full shadow-md">
               طازج يومياً
             </div>
-            <button onclick="openImageModal('https://images.unsplash.com/photo-1587314168485-3236d6710814?w=900&auto=format&fit=crop&q=80', 'قطع الجاتوه والإكلير والملفيه الفاخر من حلواني فيستيفال')" class="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-brand-gold hover:text-black transition-colors" title="تكبير الصورة">
+            <button onclick="openImageModal('https://talabat.dhmedia.io/image/talabat/MenuItems/دستة_جاتو_سوبر_لوكس638928529027607685.jpg', 'دستة جاتوه سوبر لوكس 12 قطعة من حلواني فيستيفال')" class="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-brand-gold hover:text-black transition-colors" title="تكبير الصورة">
               <i class="fa-solid fa-expand text-xs"></i>
             </button>
           </div>
@@ -1095,7 +1141,7 @@
               </p>
             </div>
             <div class="pt-3 border-t border-brand-gold/20 flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-brand-amber">الدستة 240.00 ج.م</span>
+              <span class="text-xs font-semibold text-brand-amber">الدستة 280 ج.م</span>
               <button onclick="orderViaWhatsApp('دستة جاتوه سوبر لوكس 12 قطعة')" class="bg-brand-gold hover:bg-brand-goldHover text-brand-chocolate font-bold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
                 <i class="fa-brands fa-whatsapp text-sm"></i>
                 <span>اطلب هذا الصنف</span>
@@ -1167,7 +1213,7 @@
                 <span class="text-gray-600 flex items-center gap-2">
                   <i class="fa-brands fa-whatsapp text-green-600"></i> خدمة التوصيل / واتساب:
                 </span>
-                <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D9%84%D8%A8%D9%8A%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84" target="_blank" rel="noopener noreferrer" class="font-bold text-green-700 hover:text-green-800 font-outfit" dir="ltr">
+                <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D9%84%D8%A8%D9%8A%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84" target="_blank" rel="noopener noreferrer" class="font-bold text-green-700 hover:text-green-800 font-outfit" dir="ltr">
                   01093916372
                 </a>
               </div>
@@ -1221,7 +1267,7 @@
                 <span class="text-gray-600 flex items-center gap-2">
                   <i class="fa-brands fa-whatsapp text-green-600"></i> خدمة التوصيل / واتساب:
                 </span>
-                <a href="https://wa.me/201559291095?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%B1%D8%B9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B2%D8%BA%D9%84%D9%88%D9%84%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D9%85%D9%84%20%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener noreferrer" class="font-bold text-green-700 hover:text-green-800 font-outfit" dir="ltr">
+                <a href="https://wa.me/201559291095?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%B1%D8%B9%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B2%D8%BA%D9%84%D9%88%D9%84%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D9%85%D9%84%20%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener noreferrer" class="font-bold text-green-700 hover:text-green-800 font-outfit" dir="ltr">
                   01559291095
                 </a>
               </div>
@@ -1278,7 +1324,7 @@
             <div class="w-12 h-12 rounded-full border-2 border-brand-gold bg-brand-cream overflow-hidden flex items-center justify-center p-1">
               <img id="footerLogoImg" 
                    src="./assets/festival-logo.jpg" 
-                   onerror="handleImageFallback(this, 'file:///C:/Users/dell/.gemini/antigravity/brain/6d040525-ce79-4c46-b9f7-adc0b348a60f/.user_uploaded/media_1791109995300.jpg', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=160&auto=format&fit=crop&q=80')" 
+                   onerror="this.onerror=null; this.src='./assets/festival-logo.jpg';" 
                    alt="شعار فيستيفال" 
                    class="w-full h-full object-contain" />
             </div>
@@ -1389,7 +1435,7 @@
     </div>
     
     <!-- Big WhatsApp Circle Button -->
-    <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D9%85%D9%84%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" 
+    <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D9%85%D9%84%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" 
        target="_blank" 
        rel="noopener noreferrer" 
        class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-green-600 to-green-500 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-2xl hover:scale-110 hover:shadow-gold-glow transition-all duration-300 relative group"
@@ -1412,7 +1458,7 @@
       <span class="text-[10px] font-bold mt-0.5">المنيو</span>
     </a>
     <!-- Prominent Center WA Order Trigger -->
-    <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" 
+    <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" 
        target="_blank" 
        rel="noopener noreferrer"
        class="-mt-6 w-14 h-14 rounded-full bg-gradient-to-tr from-green-600 to-green-500 border-2 border-brand-gold text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform" 
@@ -1532,7 +1578,7 @@
           <h4 class="font-bold text-base sm:text-lg text-brand-gold">صناعة التورت والحلويات - حلواني فيستيفال</h4>
           <p class="text-xs text-gray-300">أصل الحلو بالسمن البلدي الطبيعي 100% وأجود الخامات بكل حب وإتقان</p>
         </div>
-        <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%D8%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%AA%D9%88%D8%B1%D8%AA%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" 
+        <a href="https://wa.me/201093916372?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A%20%D9%81%D9%8A%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%84%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%AA%D9%88%D8%B1%D8%AA%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" 
            target="_blank" 
            rel="noopener noreferrer" 
            class="btn-gold-shimmer text-brand-chocolate font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 whitespace-nowrap shadow-md">
@@ -1591,19 +1637,19 @@
       { id: 'o-14', name: 'مدلعـة', price: '160 ج.م', numPrice: 160, category: 'أصناف شرقية', desc: 'طبقات بسبوسة وكنافة وقشطة وكراميل وشوكولاتة', badge: 'اختراع فيستيفال', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/مدلعة638928528936986711.jpg' },
       { id: 'o-15', name: 'زنود سادة', price: '170 ج.م', numPrice: 170, category: 'أصناف شرقية', desc: 'أصابع زنود مقرمشة وخفيفة', badge: '', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/زنود_سادة638928528973013684.jpg' },
       { id: 'o-16', name: 'جلاش مكسرات', price: '240 ج.م', numPrice: 240, category: 'بقلاوة', desc: 'رقائق جلاش مورقة مقرمشة بالسمن والمكسرات', badge: 'مورق', image: 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857334/3cb7af44-3910-4c3b-adac-e289808aca01.jpg' },
-      { id: 'o-17', name: 'بقلاوة بأنواعها', price: '290 ج.م', numPrice: 290, category: 'بقلاوة', desc: 'تشكيلة بقلاوة تركي ومصري بأنواعها وحشواتها الفاخرة', badge: 'ملوكي', image: 'https://images.unsplash.com/photo-1519869325930-281384150729?w=600&auto=format&fit=crop&q=80' },
+      { id: 'o-17', name: 'بقلاوة بأنواعها', price: '290 ج.م', numPrice: 290, category: 'بقلاوة', desc: 'تشكيلة بقلاوة تركي ومصري بأنواعها وحشواتها الفاخرة', badge: 'ملوكي', image: './assets/baklava-assorted.jpg' },
       { id: 'o-18', name: 'بلح الشام وصوابع زينب', price: '140 ج.م', numPrice: 140, category: 'أصناف شرقية', desc: 'بلح الشام المقرمش الذهبي وصوابع زينب اللذيذة', badge: 'مقرمش', image: 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857337/ae0e056f-f33c-455d-bcc9-9882ba3cf068.jpg' },
       { id: 'o-19', name: 'نابلسية بالجبنة', price: '220 ج.م', numPrice: 220, category: 'كنافة', desc: 'كنافة نابلسية بالجبنة العكاوي السايحة والمطاطية', badge: 'ساخنة', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/نابلسية_بالجبنة638928528960660984.jpg' },
       { id: 'o-20', name: 'هريسة محشية', price: '190 ج.م', numPrice: 190, category: 'بسبوسة', desc: 'هريسة إسكندراني محشية مكسرات بالسمن البلدي', badge: '', image: 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857299/abcdf322-1073-4fa6-95d2-6993d9681bda.jpg' },
       { id: 'o-21', name: 'كيلو كريمات', price: '120 ج.م', numPrice: 120, category: 'أصناف شرقية', desc: 'حلويات الكريمة الطازجة والغنية بالحليب', badge: 'اقتصادي', image: 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857341/0af6c3c0-621d-436c-9833-9012c3b913c2.jpg' },
-      { id: 'o-22', name: 'لينزا', price: '150 ج.م', numPrice: 150, category: 'أصناف شرقية', desc: 'لينزا فاخرة بجوز الهند وحشوة القشطة والمربى', badge: '', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80' },
-      { id: 'o-23', name: 'عزيزية', price: '120 ج.م', numPrice: 120, category: 'أصناف شرقية', desc: 'عزيزية مكرونة بالحليب والقشطة محمرة في الفرن', badge: '', image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=600&auto=format&fit=crop&q=80' },
+      { id: 'o-22', name: 'لينزا', price: '150 ج.م', numPrice: 150, category: 'أصناف شرقية', desc: 'لينزا فاخرة بجوز الهند وحشوة القشطة والمربى', badge: '', image: './assets/lenza.jpg' },
+      { id: 'o-23', name: 'عزيزية', price: '120 ج.م', numPrice: 120, category: 'أصناف شرقية', desc: 'عزيزية مكرونة بالحليب والقشطة محمرة في الفرن', badge: '', image: './assets/azizya.jpg' },
     ];
 
-    // 2. الحلويات الغربية والتورت والمخبوزات (Western & Cakes & Bakery)
+    // 2. الحلويات الغربية والتورت والجاتوه (Western & Cakes)
     // A. تورتات دائرية وتورت الأشكال
     let circularTortes = [
-      { id: 'tc-1', name: 'تورتة باندة', price: '170 ج.م', numPrice: 170, desc: 'تورتة باندا بشكل كرتوني محبب للأطفال بطعم كريمة وشوكولاتة لذيذة', badge: 'شكل كرتوني', image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&auto=format&fit=crop&q=80' },
+      { id: 'tc-1', name: 'تورتة باندة', price: '170 ج.م', numPrice: 170, desc: 'تورتة باندا بشكل كرتوني محبب للأطفال بطعم كريمة وشوكولاتة لذيذة', badge: 'شكل كرتوني', image: './assets/panda-torte.jpg' },
       { id: 'tc-2', name: 'تورتة مدور مقاس 18', price: '190 ج.م', numPrice: 190, desc: 'مقاس مناسب لـ 4 إلى 6 أفراد بتشكيلة فواكه أو شوكولاتة غنية', image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600&auto=format&fit=crop&q=80' },
       { id: 'tc-3', name: 'تورتة مدور مقاس 20', price: '250 ج.م', numPrice: 250, desc: 'مقاس مناسب لـ 6 إلى 8 أفراد نكهات متعددة فواكه ومكسرات', image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&auto=format&fit=crop&q=80' },
       { id: 'tc-4', name: 'تورتة مدور مقاس 22', price: '290 ج.م', numPrice: 290, desc: 'مقاس عائلي لـ 8 إلى 10 أفراد تشكيلات ميكس شوكولاتة وكريمة', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80' },
@@ -1621,10 +1667,10 @@
     let specialTortes = [
       { id: 'ts-1', name: 'تورتة مقاس 20×30', price: 'من غير صورة: 450 ج.م / بصورة: 520 ج.م', numPrice: 450, desc: 'تورتة مستطيلة للحفلات، إمكانية إضافة صورة صالحة للأكل بدقة عالية', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/WhatsApp_Image_20260210_a639065082571860855.jpeg' },
       { id: 'ts-2', name: 'تورتة مقاس 30×30', price: 'من غير صورة: 550 ج.م / بصورة: 620 ج.م', numPrice: 550, desc: 'تورتة مربعة فخمة لأعياد الميلاد والتخرج والتفوق', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/WhatsApp_Image_20260210_a639065083501371194.jpeg' },
-      { id: 'ts-3', name: 'تورتة مقاس 30×40', price: 'من غير صورة: 850 ج.م / بصورة: 920 ج.م', numPrice: 850, desc: 'حجم كبير مخصص للمناسبات والعزائم تكفي حتى 25 فرد', image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&auto=format&fit=crop&q=80' },
+      { id: 'ts-3', name: 'تورتة مقاس 30×40', price: 'من غير صورة: 850 ج.م / بصورة: 920 ج.م', numPrice: 850, desc: 'حجم كبير مخصص للمناسبات والعزائم تكفي حتى 25 فرد', image: './assets/hero-tortes.jpg' },
       { id: 'ts-4', name: 'تورتة مقاس 40×40', price: 'من غير صورة: 950 ج.م / بصورة: 1050 ج.م', numPrice: 950, desc: 'تورتة مربعة ضخمة تكفي حتى 35 فرد بتزيين خاص', image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&auto=format&fit=crop&q=80' },
       { id: 'ts-5', name: 'تورتة مقاس 40×60', price: 'من غير صورة: 1300 ج.م / بصورة: 1400 ج.م', numPrice: 1300, desc: 'مقاس أفراح واحتفالات كبرى تكفي أكثر من 50 فرد', image: 'https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=600&auto=format&fit=crop&q=80' },
-      { id: 'ts-6', name: 'تورتة مقاس 60×60', price: 'من غير صورة: 2200 ج.م / بصورة: 2300 ج.م', numPrice: 2200, desc: 'أضخم تورتة مناسبات بالهرم تكفي حتى 80 فرد', image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&auto=format&fit=crop&q=80' },
+      { id: 'ts-6', name: 'تورتة مقاس 60×60', price: 'من غير صورة: 2200 ج.م / بصورة: 2300 ج.م', numPrice: 2200, desc: 'أضخم تورتة مناسبات بالهرم تكفي حتى 80 فرد', image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&auto=format&fit=crop&q=80' },
     ];
 
     // C. قطع الجاتوه والدست
@@ -1639,16 +1685,6 @@
       { id: 'g-8', name: 'دستة جاتوه اسبيشيال (12 قطعة)', price: '350 ج.م', numPrice: 350, desc: 'أرقى وأفخم دستة جاتوه فيستيفال مع تشكيلات أمواس وإكلير وسوبر منتقاة', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/دستة_إسبيشيال638928529028112620.jpg' },
     ];
 
-    // D. المخبوزات ونواشف العيد والكحك
-    let bakeryItems = [
-      { id: 'b-1', name: 'كيلو كحك سادة', price: '230 ج.م', numPrice: 230, desc: 'كحك دايب ومرمل بالسمن البلدي الطبيعي ورائحة الكحك الأصيلة', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/كعك_سادة638928528989674198.jpg' },
-      { id: 'b-2', name: 'كيلو كحك سكر', price: '190 ج.م', numPrice: 190, desc: 'كحك ناعم ومغطى بالسكر البودرة الفاخر بالسمن البلدي', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/كعك_سادة638928528989674198.jpg' },
-      { id: 'b-3', name: 'كيلو بسكوت', price: '190 ج.م', numPrice: 190, desc: 'بسكويت نشادر وماربل مقرمش وهش خفيف للشاي', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/بسكويت_سادة638928528760236759.jpg' },
-      { id: 'b-4', name: 'كيلو سابليه', price: '320 ج.م', numPrice: 320, desc: 'سابليه فرنسي فاخر محشو مربى وجناش شوكولاتة ومكسرات', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/بيتي_فور_سابلية638928528865765569.jpg' },
-      { id: 'b-5', name: 'كيلو بتي فور', price: '250 ج.م', numPrice: 250, desc: 'بيتي فور مشكل فاخر بالشوكولاتة والمكسرات والفارماسيل', image: 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280928999/ee1c7589-c291-41a9-8501-62aaee3bff54.jpg' },
-      { id: 'b-6', name: 'كيلو غريبة', price: '270 ج.م', numPrice: 270, desc: 'غريبة بيضاء ناعمة دايبة دوبان بالسمن البلدي ومزينة بالفستق', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80' },
-    ];
-
     // 3. المعلبات والحلويات الباردة (Canned & Chilled Sweets - 14 Items)
     let cannedItems = [
       { id: 'c-1', name: 'كب ريد فالفيت', price: '35 ج.م', numPrice: 35, category: 'أكواب', desc: 'كب كيك ريد فالفيت فاخر بطبقات الكريمة المخفوقة الغنية', badge: 'كوب بارد', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/كب_ريد_فليت638928528827773111.jpg' },
@@ -1659,10 +1695,10 @@
       { id: 'c-6', name: 'ديسباسيتو كبير', price: '70 ج.م', numPrice: 70, category: 'كيك', desc: 'كيكة الديسباسيتو البرازيلية الغارقة في صوص الشوكولاتة الغني حجم كبير', badge: 'شوكولاتة مكثفة', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/دا_سبسيتو_كبير638928528845059602.jpg' },
       { id: 'c-7', name: 'ديسباسيتو صغير', price: '35 ج.م', numPrice: 35, category: 'كيك', desc: 'كيكة ديسباسيتو فردية غارقة في جناش الشوكولاتة اللذيذ', badge: 'فردي', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/دا_سبسيتو_كبير638928528845059602.jpg' },
       { id: 'c-8', name: 'مولتن كيك كبير', price: '70 ج.م', numPrice: 70, category: 'كيك', desc: 'مولتن كيك دافئ غني ببركان الشوكولاتة البلجيكية السائلة حجم كبير', badge: 'بركان شوكولاتة', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/مولتو_كيك638928528836258356.jpg' },
-      { id: 'c-9', name: 'قشطوطة كبيرة', price: '70 ج.م', numPrice: 70, category: 'أم علي', desc: 'قشطوطة الحليب والقشطة الغنية بصوصات الكراميل والمكسرات حجم كبير', badge: 'مميز فيستيفال', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80' },
+      { id: 'c-9', name: 'قشطوطة كبيرة', price: '70 ج.م', numPrice: 70, category: 'أم علي', desc: 'قشطوطة الحليب والقشطة الغنية بصوصات الكراميل والمكسرات حجم كبير', badge: 'مميز فيستيفال', image: './assets/qashtouta.jpg' },
       { id: 'c-10', name: 'تشيز كيك', price: '45 ج.م', numPrice: 45, category: 'أكواب', desc: 'تشيز كيك بارد كريمي مع صوص البلوبيري أو الفراولة اللذيذ', badge: 'بارد ولذيذ', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/تشيز_كيك638928528799529637.jpg' },
       { id: 'c-11', name: 'فادج كيك', price: '35 ج.م', numPrice: 35, category: 'كيك', desc: 'قطعة فادج شوكولاتة كثيفة وغنية لعشاق الشوكولاتة الداكنة', badge: '', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/فادج638928528886188539.jpg' },
-      { id: 'c-12', name: 'فانوس رمضان', price: '40 ج.م', numPrice: 40, category: 'أكواب', desc: 'تصميم فانوس مبهج محشو بطبقات الحلوى والكريمة الشهية', badge: 'مبهج', image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop&q=80' },
+      { id: 'c-12', name: 'فانوس رمضان', price: '40 ج.م', numPrice: 40, category: 'أكواب', desc: 'تصميم فانوس مبهج محشو بطبقات الحلوى والكريمة الشهية', badge: 'مبهج', image: './assets/ramadan-cup.jpg' },
       { id: 'c-13', name: 'ام علي مكسرات', price: '45 ج.م', numPrice: 45, category: 'أم علي', desc: 'طاجن أم علي بالحليب الساخن والقشطة البلدية وتشكيلة مكسرات محمصة', badge: 'طاجن ساخن', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/ام_على_مكسرات638928528841886244.jpg' },
       { id: 'c-14', name: 'ام علي سادة', price: '35 ج.م', numPrice: 35, category: 'أم علي', desc: 'طاجن أم علي كلاسيك بالحليب المغلي ورقائق الملفيه والقشطة', badge: 'كلاسيك', image: 'https://talabat.dhmedia.io/image/talabat/MenuItems/ام_على_مكسرات638928528841886244.jpg' },
     ];
@@ -1726,7 +1762,7 @@
               <img src="${item.image}" 
                    loading="lazy" 
                    alt="${item.name}" 
-                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80';"
+                   onerror="this.onerror=null; this.src='./assets/oriental-platter.jpg';"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer ${isAvail ? '' : 'opacity-65 grayscale-[25%]'}"
                    onclick="openImageModal('${item.image}', '${item.name} - ${item.price}')" />
               ${item.badge ? `<span class="absolute top-2.5 right-2.5 bg-brand-chocolate/90 backdrop-blur-sm text-brand-gold text-[10px] font-black px-2.5 py-1 rounded-full shadow-md border border-brand-gold/30">${item.badge}</span>` : ''}
@@ -1805,7 +1841,7 @@
                 <img src="${item.image}" 
                      loading="lazy" 
                      alt="${item.name}" 
-                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&auto=format&fit=crop&q=80';"
+                     onerror="this.onerror=null; this.src='./assets/hero-tortes.jpg';"
                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer ${isAvail ? '' : 'opacity-65 grayscale-[25%]'}"
                      onclick="openImageModal('${item.image}', '${item.name} - ${item.price}')" />
                 ${getProductAvailabilityBadge(item)}
@@ -1867,44 +1903,6 @@
         });
       }
 
-      // 4. Bakery & Cookies (المخبوزات ونواشف العيد)
-      const bakGrid = document.getElementById('bakeryGrid');
-      if (bakGrid) {
-        bakGrid.innerHTML = '';
-        bakeryItems.filter(i => !searchQuery || i.name.includes(searchQuery) || i.desc.includes(searchQuery)).forEach(item => {
-          const isAvail = item.is_available !== false;
-          const card = document.createElement('div');
-          card.className = "bg-white rounded-2xl overflow-hidden border border-brand-gold/30 shadow-sm hover:shadow-card-hover transition-all flex flex-col justify-between group";
-          card.innerHTML = `
-            <div>
-              <div class="relative overflow-hidden aspect-[4/3] bg-brand-creamSoft">
-                <img src="${item.image}" 
-                     loading="lazy" 
-                     alt="${item.name}" 
-                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80';"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer ${isAvail ? '' : 'opacity-65 grayscale-[25%]'}"
-                     onclick="openImageModal('${item.image}', '${item.name} - ${item.price}')" />
-                <span class="absolute top-2.5 right-2.5 bg-brand-chocolate/90 backdrop-blur-sm text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full shadow border border-brand-gold/30">سمن بلدي</span>
-                ${getProductAvailabilityBadge(item)}
-                <button onclick="openImageModal('${item.image}', '${item.name} - ${item.price}')" class="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-brand-gold hover:text-black transition-colors" title="تكبير الصورة">
-                  <i class="fa-solid fa-expand text-[10px]"></i>
-                </button>
-              </div>
-              <div class="p-4 sm:p-5">
-                <h4 class="font-bold text-base text-brand-chocolate group-hover:text-brand-gold transition-colors mb-1.5">${item.name}</h4>
-                <p class="text-xs text-gray-600 mb-2 leading-relaxed">${item.desc}</p>
-              </div>
-            </div>
-            <div class="p-4 sm:p-5 pt-0 border-t border-brand-gold/20 flex items-center justify-between gap-2 mt-auto">
-              <span class="text-base font-black text-brand-berry font-outfit">${item.price}</span>
-              <div class="flex items-center gap-1.5">
-                ${getProductCardActionButtons(item)}
-              </div>
-            </div>
-          `;
-          bakGrid.appendChild(card);
-        });
-      }
     }
 
     // 5. Render Canned Sweets (المعلبات والحلويات الباردة)
@@ -1939,7 +1937,7 @@
               <img src="${item.image}" 
                    loading="lazy" 
                    alt="${item.name}" 
-                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80';"
+                   onerror="this.onerror=null; this.src='./assets/qashtouta.jpg';"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer ${isAvail ? '' : 'opacity-65 grayscale-[25%]'}"
                    onclick="openImageModal('${item.image}', '${item.name} - ${item.price}')" />
               ${item.badge ? `<span class="absolute top-2.5 right-2.5 bg-brand-chocolate/90 backdrop-blur-sm text-brand-gold text-[10px] font-black px-2.5 py-1 rounded-full shadow-md border border-brand-gold/30">${item.badge}</span>` : ''}
@@ -1964,14 +1962,17 @@
       });
     }
 
-    function filterCannedSubCategory(cat) {
+    function filterCannedSubCategory(cat, el) {
       currentCannedFilter = cat;
       document.querySelectorAll('.canned-filter-btn').forEach(btn => {
         btn.classList.remove('active', 'bg-brand-chocolate', 'text-brand-gold');
         btn.classList.add('bg-white', 'text-brand-chocolate');
       });
-      event.target.classList.add('active', 'bg-brand-chocolate', 'text-brand-gold');
-      event.target.classList.remove('bg-white', 'text-brand-chocolate');
+      const target = el || (window.event && window.event.target);
+      if (target) {
+        target.classList.add('active', 'bg-brand-chocolate', 'text-brand-gold');
+        target.classList.remove('bg-white', 'text-brand-chocolate');
+      }
       renderCannedMenu();
     }
 
@@ -2019,14 +2020,17 @@
       }
     }
 
-    function filterOrientalSubCategory(cat) {
+    function filterOrientalSubCategory(cat, el) {
       currentOrientalFilter = cat;
       document.querySelectorAll('.oriental-filter-btn').forEach(btn => {
         btn.classList.remove('active', 'bg-brand-chocolate', 'text-brand-gold');
         btn.classList.add('bg-white', 'text-brand-chocolate');
       });
-      event.target.classList.add('active', 'bg-brand-chocolate', 'text-brand-gold');
-      event.target.classList.remove('bg-white', 'text-brand-chocolate');
+      const target = el || (window.event && window.event.target);
+      if (target) {
+        target.classList.add('active', 'bg-brand-chocolate', 'text-brand-gold');
+        target.classList.remove('bg-white', 'text-brand-chocolate');
+      }
       renderOrientalMenu();
     }
 
@@ -2186,7 +2190,7 @@
       if (itemPrice) {
         text += ` بسعر (${itemPrice})`;
       }
-      text += `.%0Aيرجى إفادتي بالتوافر وخيارات التوصيل.`;
+      text += `.\nيرجى إفادتي بالتوافر وخيارات التوصيل.`;
       window.open(`https://wa.me/201093916372?text=${encodeURIComponent(text)}`, '_blank');
     }
 
@@ -2468,21 +2472,149 @@
       const ct = prods.filter(p => p.main_category === 'circular_tortes').map(formatItem);
       const st = prods.filter(p => p.main_category === 'special_tortes').map(formatItem);
       const g = prods.filter(p => p.main_category === 'gateaux').map(formatItem);
-      const b = prods.filter(p => p.main_category === 'bakery').map(formatItem);
-      const c = prods.filter(p => p.main_category === 'canned').map(formatItem);
+            const c = prods.filter(p => p.main_category === 'canned').map(formatItem);
 
       if (o.length > 0) orientalItems = o;
       if (ct.length > 0) circularTortes = ct;
       if (st.length > 0) specialTortes = st;
       if (g.length > 0) gateauxItems = g;
-      if (b.length > 0) bakeryItems = b;
-      if (c.length > 0) cannedItems = c;
+            if (c.length > 0) cannedItems = c;
 
       // Re-render all menu categories with fresh Supabase data
       renderOrientalMenu();
       renderWesternMenu();
       renderCannedMenu();
     }
+
+    // ==========================================
+    // HERO SLIDESHOW CONTROLLER
+    // ==========================================
+    const HERO_SLIDES = [
+      { src: './assets/hero-tortes.jpg', title: 'تورتات وتشكيلات فيستيفال', sub: 'لوتس، شوكولاتة، فستق، فواكه، كراميل طازجة' },
+      { src: './assets/oriental-platter.jpg', title: 'تشكيلاتنا الشرقية الملكية', sub: 'بسبوسة، كنافة، جلاش وبقلاوة بالسمن البلدي الطبيعي' },
+      { src: './assets/festival-box-ad.jpg', title: 'بوكس التشكيلة الفاخرة', sub: 'تغليف ذهبي فاخر يشرفك في كل العزائم والمناسبات' },
+      { src: './assets/baklava-assorted.jpg', title: 'بقلاوة تركي ومصري فاخرة', sub: 'رقائق ذهبية مقرمشة محشوة بأجود أنواع الفستق والمكسرات' }
+    ];
+    let currentHeroSlide = 0;
+    let heroSlideTimer = null;
+    let heroSlidesPlaying = true;
+
+    function goToHeroSlide(idx) {
+      currentHeroSlide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+      document.querySelectorAll('.hero-slide').forEach((img, i) => {
+        if (i === currentHeroSlide) img.classList.add('hero-slide-active');
+        else img.classList.remove('hero-slide-active');
+      });
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        if (i === currentHeroSlide) {
+          dot.className = 'hero-dot w-6 h-2 rounded-full bg-brand-gold transition-all';
+        } else {
+          dot.className = 'hero-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-all';
+        }
+      });
+      const titleEl = document.getElementById('heroSlideTitle');
+      const subEl = document.getElementById('heroSlideSub');
+      if (titleEl) titleEl.textContent = HERO_SLIDES[currentHeroSlide].title;
+      if (subEl) subEl.textContent = HERO_SLIDES[currentHeroSlide].sub;
+    }
+
+    function startHeroSlideshow() {
+      if (heroSlideTimer) clearInterval(heroSlideTimer);
+      heroSlideTimer = setInterval(() => {
+        if (heroSlidesPlaying) goToHeroSlide(currentHeroSlide + 1);
+      }, 4500);
+    }
+
+    function toggleHeroSlideshow(e) {
+      if (e) e.stopPropagation();
+      heroSlidesPlaying = !heroSlidesPlaying;
+      const icon = document.getElementById('playIcon');
+      if (icon) icon.className = heroSlidesPlaying ? 'fa-solid fa-pause text-sm' : 'fa-solid fa-play text-sm text-brand-gold';
+    }
+
+    function openCurrentHeroSlideModal(e) {
+      if (e) e.stopPropagation();
+      const s = HERO_SLIDES[currentHeroSlide];
+      openImageModal(s.src, s.title);
+    }
+
+    // ==========================================
+    // DYNAMIC OFFERS RENDERER
+    // ==========================================
+    function renderOffersSection(offers) {
+      const grid = document.getElementById('dynamicOffersGrid');
+      const section = document.getElementById('offers');
+      if (!grid || !section) return;
+      const active = (Array.isArray(offers) ? offers : []).filter(o => o.is_active !== false);
+      if (active.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      grid.innerHTML = '';
+      active.forEach(o => {
+        const imgUrl = o.image_url || './assets/oriental-platter.jpg';
+        const safeTitle = String(o.title || '').replace(/'/g, "\\'");
+        const safePrice = String(o.new_price || '').replace(/'/g, "\\'");
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl overflow-hidden border-2 border-brand-gold/30 shadow-md hover:shadow-gold-glow hover:border-brand-gold transition-all duration-300 flex flex-col justify-between group';
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden bg-brand-creamSoft">
+              <img src="${imgUrl}" alt="${o.title || 'عرض خاص'}" loading="lazy"
+                   onerror="this.onerror=null; this.src='./assets/oriental-platter.jpg';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 right-3 bg-brand-berry text-white text-xs font-black px-3 py-1 rounded-full shadow-lg">
+                ${o.badge || 'عرض خاص'}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-black text-lg text-brand-chocolate mb-1.5 group-hover:text-brand-gold transition-colors">${o.title || ''}</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">${o.description || ''}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+            <div class="flex items-baseline gap-2">
+              <span class="font-black text-brand-berry text-xl font-outfit">${o.new_price || ''}</span>
+              ${o.old_price ? `<span class="text-xs text-gray-400 line-through font-outfit">${o.old_price}</span>` : ''}
+            </div>
+            <button onclick="orderViaWhatsApp('${safeTitle}', '${safePrice}')"
+                    class="bg-brand-chocolate hover:bg-brand-brown text-brand-gold text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all shadow-sm">
+              <i class="fa-brands fa-whatsapp text-green-400"></i>
+              <span>اطلب العرض</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Cart persistence helper
+    function loadSavedCart() {
+      try {
+        const saved = localStorage.getItem('festival_cart');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) cart = parsed;
+        }
+      } catch (e) {}
+    }
+
+    // Override updateCartUI to persist cart automatically
+    const _origUpdateCartUI = updateCartUI;
+    updateCartUI = function() {
+      try { localStorage.setItem('festival_cart', JSON.stringify(cart)); } catch (e) {}
+      _origUpdateCartUI();
+    };
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('scrollProgressBar');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      bar.style.width = pct + '%';
+    }, { passive: true });
 
     async function loadDynamicStoreData() {
       if (!window.FestivalDB) return;
@@ -2496,6 +2628,10 @@
         if (prods && prods.length > 0) {
           populateProductsFromDatabase(prods);
         }
+
+        // Fetch & Render Offers
+        const offers = await window.FestivalDB.getAllOffers();
+        renderOffersSection(offers);
       } catch (err) {
         console.warn('[FestivalPastry] Dynamic data loading error:', err);
       }
@@ -2503,11 +2639,24 @@
 
     // Initialize on load
     document.addEventListener('DOMContentLoaded', () => {
+      loadSavedCart();
+      updateCartUI();
       renderOrientalMenu();
       renderWesternMenu();
       renderCannedMenu();
+      startHeroSlideshow();
       initWelcomeSplash();
       loadDynamicStoreData();
+
+      // Real-time live sync when admin edits prices/images/offers/settings in another tab!
+      if (window.FestivalDB && typeof window.FestivalDB.onSync === 'function') {
+        window.FestivalDB.onSync(() => {
+          loadDynamicStoreData();
+        });
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) loadDynamicStoreData();
+      });
     });
   </script>
 </body>

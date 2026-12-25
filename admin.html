@@ -184,7 +184,7 @@
           <button onclick="switchTab('products')" id="nav-products" class="tab-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:text-white hover:bg-white/5">
             <i class="fa-solid fa-cake-candles w-5 text-brand-amber"></i>
             <span>إدارة المنتجات والأسعار</span>
-            <span id="sidebarProductCountBadge" class="mr-auto text-[11px] bg-brand-gold text-brand-chocolate font-bold px-2 py-0.5 rounded-full">69</span>
+            <span id="sidebarProductCountBadge" class="mr-auto text-[11px] bg-brand-gold text-brand-chocolate font-bold px-2 py-0.5 rounded-full">63</span>
           </button>
 
           <button onclick="switchTab('offers')" id="nav-offers" class="tab-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:text-white hover:bg-white/5">
@@ -289,7 +289,7 @@
             <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
               <div>
                 <p class="text-xs font-bold text-gray-500 mb-1">إجمالي المنتجات</p>
-                <h3 id="statTotalProducts" class="text-2xl sm:text-3xl font-black text-brand-chocolate">69</h3>
+                <h3 id="statTotalProducts" class="text-2xl sm:text-3xl font-black text-brand-chocolate">63</h3>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-gold flex items-center justify-center text-xl">
                 <i class="fa-solid fa-cake-candles"></i>
@@ -299,7 +299,7 @@
             <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
               <div>
                 <p class="text-xs font-bold text-gray-500 mb-1">أصناف متوفرة للطلب</p>
-                <h3 id="statAvailableProducts" class="text-2xl sm:text-3xl font-black text-emerald-600">69</h3>
+                <h3 id="statAvailableProducts" class="text-2xl sm:text-3xl font-black text-emerald-600">63</h3>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
                 <i class="fa-solid fa-circle-check"></i>
@@ -401,7 +401,6 @@
                 <option value="circular_tortes">تورتات دائرية وأشكال</option>
                 <option value="special_tortes">تورت مناسبات كبرى</option>
                 <option value="gateaux">جاتوه ودست</option>
-                <option value="bakery">المخبوزات ونواشف العيد</option>
                 <option value="canned">معلبات وحلويات باردة</option>
               </select>
 
@@ -423,7 +422,7 @@
           <!-- Products Table / Cards Container -->
           <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
             <div class="p-4 border-b border-gray-100 flex items-center justify-between text-xs font-bold text-gray-500">
-              <span id="filteredProductsCount">عرض 69 من 69 صنف</span>
+              <span id="filteredProductsCount">عرض 63 من 63 صنف</span>
               <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-check-circle ml-1"></i>يمكنك تعديل حالة التوفر بضغطة زر</span>
             </div>
 
@@ -645,7 +644,7 @@
                   <span class="text-xs font-bold text-gray-500">جدول المنتجات والأسعار</span>
                   <i class="fa-solid fa-cake-candles text-brand-amber"></i>
                 </div>
-                <div class="text-xl font-black text-brand-chocolate">69 صنف</div>
+                <div class="text-xl font-black text-brand-chocolate">63 صنف</div>
                 <div class="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
                   <i class="fa-solid fa-circle-check"></i> جاهز للمزامنة الفورية
                 </div>
@@ -679,15 +678,15 @@
               <div class="p-5 rounded-2xl border border-gray-200 bg-amber-50/40 space-y-3">
                 <h4 class="font-black text-sm text-brand-chocolate flex items-center gap-2">
                   <i class="fa-solid fa-cloud-arrow-up text-brand-gold"></i>
-                  <span>إعادة رفع وتثبيت الأصناف الـ 69</span>
+                  <span>إعادة رفع وتثبيت الأصناف الـ 63</span>
                 </h4>
                 <p class="text-xs text-gray-600 leading-relaxed">
-                  إذا أردت إعادة رفع كافة الأصناف الافتراضية لحلواني فيستيفال (69 صنف بالأسعار والصور) إلى قاعدة البيانات السحابية دفعة واحدة.
+                  إذا أردت إعادة رفع كافة الأصناف الافتراضية لحلواني فيستيفال (63 صنف بالأسعار والصور) إلى قاعدة البيانات السحابية دفعة واحدة.
                 </p>
                 <button type="button" onclick="handleSeedDatabaseUI()" 
                         class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-sm transition-all">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
-                  <span>رفع وزرع كافة الأصناف (69 صنف) الآن</span>
+                  <span>رفع وزرع كافة الأصناف (63 صنف) الآن</span>
                 </button>
               </div>
 
@@ -704,6 +703,39 @@
                   <i class="fa-solid fa-circle-check text-emerald-400"></i>
                   <span>فحص اتصال قاعدة البيانات الآن</span>
                 </button>
+              </div>
+            </div>
+
+
+            <!-- Local Backup Export / Import -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl border border-brand-gold/30 bg-white space-y-3">
+                <h4 class="font-black text-sm text-brand-chocolate flex items-center gap-2">
+                  <i class="fa-solid fa-file-export text-brand-gold"></i>
+                  <span>تصدير نسخة احتياطية (JSON)</span>
+                </h4>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                  حمّل جميع الأسعار والصور والعروض والإعدادات الحالية في ملف واحد لنقلها أو حفظها بأمان.
+                </p>
+                <button type="button" onclick="handleExportBackup()"
+                        class="px-5 py-2.5 bg-brand-chocolate hover:bg-brand-brown text-brand-gold font-bold rounded-xl text-xs flex items-center gap-2 transition-all">
+                  <i class="fa-solid fa-download"></i>
+                  <span>تحميل النسخة الاحتياطية</span>
+                </button>
+              </div>
+              <div class="p-5 rounded-2xl border border-brand-gold/30 bg-white space-y-3">
+                <h4 class="font-black text-sm text-brand-chocolate flex items-center gap-2">
+                  <i class="fa-solid fa-file-import text-emerald-600"></i>
+                  <span>استيراد نسخة احتياطية (JSON)</span>
+                </h4>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                  ارفع ملف نسخة احتياطية محفوظ مسبقاً لاستعادة جميع الأسعار والصور فوراً على المتجر.
+                </p>
+                <label class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs cursor-pointer transition-all">
+                  <i class="fa-solid fa-upload"></i>
+                  <span>استيراد ملف JSON</span>
+                  <input type="file" accept=".json,application/json" onchange="handleImportBackup(event)" class="hidden" />
+                </label>
               </div>
             </div>
 
@@ -784,7 +816,6 @@
               <option value="circular_tortes">تورتات دائرية وتورت الأشكال</option>
               <option value="special_tortes">تورت المناسبات والأحجام الكبيرة</option>
               <option value="gateaux">قطع الجاتوه والدست</option>
-              <option value="bakery">المخبوزات ونواشف العيد</option>
               <option value="canned">المعلبات والحلويات الباردة</option>
             </select>
           </div>
@@ -950,7 +981,7 @@
     // AUTHENTICATION & LOGIN LOGIC
     // ==========================================
     function initAuth() {
-      const isAuth = localStorage.getItem('festival_admin_auth') === 'true';
+      const isAuth = localStorage.getItem('festival_admin_auth') === 'true' || sessionStorage.getItem('festival_admin_auth') === 'true';
       if (isAuth) {
         document.getElementById('loginView').classList.add('hidden');
         document.getElementById('dashboardView').classList.remove('hidden');
@@ -1131,11 +1162,14 @@
       };
 
       const res = await window.FestivalDB.saveStoreSettings(updated);
-      if (res.success) {
-        showToast('تم حفظ هوية وإعدادات المتجر بنجاح! 👑', 'success');
+      if (res.success && res.synced === 'cloud') {
+        showToast('تم حفظ هوية المتجر ومزامنتها سحابياً مع الموقع الرئيسي! 👑', 'success');
+        await loadStoreSettings();
+      } else if (res.success) {
+        showToast('تم الحفظ في هذا المتصفح فقط ⚠️ لمزامنتها على كل الأجهزة اربط Supabase فعّال.', 'info');
         await loadStoreSettings();
       } else {
-        showToast('حدث خطأ أثناء الحفظ: ' + (res.warning || 'خطأ غير معروف'), 'error');
+        showToast('حدث خطأ أثناء الحفظ: ' + (res.message || res.warning || 'خطأ غير معروف'), 'error');
       }
     }
 
@@ -1196,7 +1230,6 @@
         circular_tortes: 'تورتات دائرية',
         special_tortes: 'تورت مناسبات',
         gateaux: 'جاتوه ودست',
-        bakery: 'مخبوزات ونواشف',
         canned: 'معلبات وحلويات باردة'
       };
 
@@ -1222,7 +1255,7 @@
           <td class="p-4 font-black text-brand-berry font-outfit text-sm">
             <div class="flex items-center gap-1.5">
               <span>${p.price}</span>
-              <button onclick="quickEditPrice('${p.id}', '${p.price}', ${p.num_price})" class="text-gray-400 hover:text-brand-gold text-xs" title="تعديل سريع للسعر">
+              <button onclick="quickEditPrice('${escapeAttr(p.id)}', '${escapeAttr(p.price)}', ${Number(p.num_price) || 0})" class="text-gray-400 hover:text-brand-gold text-xs" title="تعديل سريع للسعر">
                 <i class="fa-solid fa-pen"></i>
               </button>
             </div>
@@ -1242,7 +1275,7 @@
               <button onclick="editProduct('${p.id}')" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-brand-gold hover:text-brand-chocolate text-gray-700 flex items-center justify-center transition-colors" title="تعديل التفاصيل">
                 <i class="fa-solid fa-pen-to-square text-xs"></i>
               </button>
-              <button onclick="confirmDeleteProduct('${p.id}', '${p.name}')" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-rose-600 hover:text-white text-rose-600 flex items-center justify-center transition-colors" title="حذف الصنف">
+              <button onclick="confirmDeleteProduct('${escapeAttr(p.id)}', '${escapeAttr(p.name)}')" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-rose-600 hover:text-white text-rose-600 flex items-center justify-center transition-colors" title="حذف الصنف">
                 <i class="fa-solid fa-trash-can text-xs"></i>
               </button>
             </div>
@@ -1252,11 +1285,19 @@
       });
     }
 
+    function escapeAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
     async function toggleAvailability(id, newStatus) {
       showToast('جاري تحديث حالة التوفر...', 'info');
-      await window.FestivalDB.toggleProductAvailability(id, newStatus);
+      const res = await window.FestivalDB.toggleProductAvailability(id, newStatus);
       await loadProducts();
-      showToast('تم تحديث حالة الصنف ومزامنته مع المتجر بنجاح! ✅', 'success');
+      if (res && res.synced === 'cloud') {
+        showToast('تم تحديث حالة الصنف ومزامنته سحابياً مع المتجر! ✅', 'success');
+      } else {
+        showToast('تم تحديث حالة الصنف في هذا المتصفح فقط ⚠️', 'info');
+      }
     }
 
     async function quickEditPrice(id, currentPrice, currentNum) {
@@ -1265,9 +1306,15 @@
 
       const num = parseInt(newPrice.replace(/[^0-9]/g, '')) || currentNum;
       showToast('جاري حفظ السعر وتحديث المتجر...', 'info');
-      await window.FestivalDB.updateProduct(id, { price: newPrice.trim(), num_price: num });
+      const res = await window.FestivalDB.updateProduct(id, { price: newPrice.trim(), num_price: num });
       await loadProducts();
-      showToast('تم تحديث السعر ومزامنته مع المتجر مباشرة! ✅', 'success');
+      if (res && res.synced === 'cloud') {
+        showToast('تم تحديث السعر ومزامنته سحابياً مع المتجر مباشرة! ✅', 'success');
+      } else if (res && res.success) {
+        showToast('تم تحديث السعر في هذا المتصفح فقط ⚠️ لمزامنته مع كل الزوار اربط Supabase.', 'info');
+      } else {
+        showToast((res && res.message) || 'تعذر حفظ السعر!', 'error');
+      }
     }
 
     function openProductModal(item = null) {
@@ -1341,12 +1388,20 @@
         is_available: document.getElementById('modalProductIsAvailable').checked
       };
 
+      let res;
       if (id) {
-        await window.FestivalDB.updateProduct(id, data);
-        showToast('تم تعديل الصنف ومزامنته مع المتجر فوراً! ✅', 'success');
+        res = await window.FestivalDB.updateProduct(id, data);
       } else {
-        await window.FestivalDB.addProduct(data);
-        showToast('تمت إضافة الصنف ونشره في المتجر فوراً! 🎂', 'success');
+        res = await window.FestivalDB.addProduct(data);
+      }
+      if (!res || !res.success) {
+        showToast((res && res.message) || 'تعذر حفظ الصنف!', 'error');
+        return;
+      }
+      if (res.synced === 'cloud') {
+        showToast(id ? 'تم تعديل الصنف ومزامنته سحابياً مع المتجر فوراً! ✅' : 'تمت إضافة الصنف ونشره سحابياً في المتجر فوراً! 🎂', 'success');
+      } else {
+        showToast(id ? 'تم تعديل الصنف في هذا المتصفح فقط ⚠️ (لم يتصل بـ Supabase)' : 'تمت إضافة الصنف في هذا المتصفح فقط ⚠️ (لم يتصل بـ Supabase)', 'info');
       }
 
       closeProductModal();
@@ -1452,8 +1507,15 @@
         is_active: document.getElementById('modalOfferIsActive').checked
       };
 
-      await window.FestivalDB.saveOffer(data);
-      showToast('تم حفظ العرض بنجاح! 🏷️', 'success');
+      const res = await window.FestivalDB.saveOffer(data);
+      if (res && res.synced === 'cloud') {
+        showToast('تم حفظ العرض ومزامنته سحابياً مع المتجر! 🏷️', 'success');
+      } else if (res && res.success) {
+        showToast('تم حفظ العرض في هذا المتصفح فقط ⚠️', 'info');
+      } else {
+        showToast((res && res.message) || 'تعذر حفظ العرض!', 'error');
+        return;
+      }
       closeOfferModal();
       await loadOffers();
     }
@@ -1482,7 +1544,7 @@
         await loadStoreSettings();
         await loadProducts();
         await loadOffers();
-        checkSupabaseConnectionStatus();
+        await checkSupabaseConnectionStatus();
         showToast('تمت مزامنة وتحديث المتجر بنجاح! المتجر الرئيسي محدث الآن 🚀', 'success');
       } catch (err) {
         showToast('تنبيه أثناء المزامنة: ' + (err.message || 'يرجى مراجعة الاتصال'), 'error');
@@ -1492,25 +1554,72 @@
       }
     }
 
-    function checkSupabaseConnectionStatus() {
+    async function checkSupabaseConnectionStatus() {
       const badge = document.getElementById('connectionStatusBadge');
       const text = document.getElementById('connectionStatusText');
-      const isConfig = window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.isConfigured();
 
-      if (isConfig) {
-        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-emerald-50 text-emerald-800 border-emerald-200";
-        text.textContent = 'متصل سحابياً بالمتجر ✅';
-      } else {
-        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-amber-50 text-amber-800 border-amber-200";
-        text.textContent = 'الوضع المحلي (Offline Ready)';
-      }
-
-      // Fill in input fields if saved
+      // Fill in input fields
       if (window.SUPABASE_CONFIG) {
         const urlInput = document.getElementById('inputSupabaseUrl');
         const keyInput = document.getElementById('inputSupabaseKey');
         if (urlInput) urlInput.value = window.SUPABASE_CONFIG.getUrl();
         if (keyInput) keyInput.value = window.SUPABASE_CONFIG.getAnonKey();
+      }
+
+      if (!window.SUPABASE_CONFIG || !window.SUPABASE_CONFIG.isConfigured()) {
+        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-amber-50 text-amber-800 border-amber-200";
+        text.textContent = 'وضع محلي (غير مربوط سحابياً)';
+        return;
+      }
+
+      badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-gray-100 text-gray-700 border-gray-200";
+      text.textContent = 'جاري فحص السحابة...';
+
+      const res = await window.FestivalDB.testConnection();
+      if (res && res.success) {
+        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-emerald-50 text-emerald-800 border-emerald-200";
+        text.textContent = 'متصل سحابياً بالمتجر ✅';
+      } else {
+        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-rose-50 text-rose-800 border-rose-200";
+        text.textContent = 'تعذر الاتصال بـ Supabase (وضع محلي)';
+      }
+    }
+
+    async function handleExportBackup() {
+      try {
+        const data = await window.FestivalDB.exportAllData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `festival-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل النسخة الاحتياطية بنجاح! ✅', 'success');
+      } catch (err) {
+        showToast('تعذر تصدير البيانات: ' + err.message, 'error');
+      }
+    }
+
+    async function handleImportBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const jsonObj = JSON.parse(text);
+        const res = await window.FestivalDB.importAllData(jsonObj);
+        if (res.success) {
+          showToast(res.message, 'success');
+          await loadStoreSettings();
+          await loadProducts();
+          await loadOffers();
+        } else {
+          showToast(res.message, 'error');
+        }
+      } catch (err) {
+        showToast('ملف JSON غير صالح: ' + err.message, 'error');
+      } finally {
+        e.target.value = '';
       }
     }
 
@@ -1551,7 +1660,7 @@
     }
 
     async function handleSeedDatabaseUI() {
-      if (!confirm('سيتم الآن رفع جميع أصناف حلواني فيستيفال الـ 69 وإعدادات المتجر إلى قاعدة بيانات Supabase. هل تود المتابعة؟')) return;
+      if (!confirm('سيتم الآن رفع جميع أصناف حلواني فيستيفال الـ 63 وإعدادات المتجر إلى قاعدة بيانات Supabase. هل تود المتابعة؟')) return;
 
       showToast('جاري رفع وزرع كافة البيانات في Supabase... يرجى الانتظار بضع ثوانٍ', 'info');
       const res = await window.FestivalDB.seedDatabase(true);

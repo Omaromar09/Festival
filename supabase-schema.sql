@@ -9,12 +9,12 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
     store_name TEXT NOT NULL DEFAULT 'حلواني فيستيفال',
     store_name_en TEXT DEFAULT 'Festival Pastry',
     slogan TEXT DEFAULT 'أصل الحلو - كل يوم عرض جديد',
-    tagline TEXT DEFAULT 'أفخر أنواع الحلويات الشرقية والغربية في قلب الهرم بالسمن البلدي الطبيعي 100%',
+    tagline TEXT DEFAULT 'أفخر أنواع الحلويات الشرقية والغربية والتورت والجاتوه في قلب الهرم بالسمن البلدي الطبيعي 100%',
     logo_url TEXT DEFAULT './assets/festival-logo.jpg',
     phone TEXT DEFAULT '01093916372',
     whatsapp TEXT DEFAULT '201093916372',
     vodafone_cash TEXT DEFAULT '01093916372',
-    address TEXT DEFAULT 'شارع الهرم الرئيسي - فيصل - الجيزة',
+    address TEXT DEFAULT 'الهرم - اللبيني - شارع المجزر الآلي / فرع شارع زغلول',
     announcement_text TEXT DEFAULT 'أصل الحلو - كل يوم عرض جديد! | خصومات خاصة على التورت والدست والتشكيلات الشرقية',
     announcement_badge TEXT DEFAULT 'عرض اليوم',
     is_announcement_active BOOLEAN DEFAULT true,
@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
 CREATE TABLE IF NOT EXISTS public.products (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
-    main_category TEXT NOT NULL, -- 'oriental', 'circular_tortes', 'special_tortes', 'gateaux', 'bakery', 'canned'
+    main_category TEXT NOT NULL, -- 'oriental', 'circular_tortes', 'special_tortes', 'gateaux', 'canned'
     sub_category TEXT DEFAULT '',
     price TEXT NOT NULL,
     num_price NUMERIC NOT NULL DEFAULT 0,
@@ -61,7 +61,6 @@ ALTER TABLE public.store_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.offers ENABLE ROW LEVEL SECURITY;
 
--- السماح بالقراءة للجميع (Public Read) لزوار المتجر
 DROP POLICY IF EXISTS "Public Read Settings" ON public.store_settings;
 CREATE POLICY "Public Read Settings" ON public.store_settings FOR SELECT USING (true);
 
@@ -71,7 +70,6 @@ CREATE POLICY "Public Read Products" ON public.products FOR SELECT USING (true);
 DROP POLICY IF EXISTS "Public Read Offers" ON public.offers;
 CREATE POLICY "Public Read Offers" ON public.offers FOR SELECT USING (true);
 
--- السماح بالتعديل والإضافة والحذف (التحكم الكامل عبر المفتاح العام/المسجل للوحة التحكم)
 DROP POLICY IF EXISTS "Admin Full Access Settings" ON public.store_settings;
 CREATE POLICY "Admin Full Access Settings" ON public.store_settings FOR ALL USING (true) WITH CHECK (true);
 
@@ -82,7 +80,7 @@ DROP POLICY IF EXISTS "Admin Full Access Offers" ON public.offers;
 CREATE POLICY "Admin Full Access Offers" ON public.offers FOR ALL USING (true) WITH CHECK (true);
 
 -- =====================================================================
--- 5. إعداد حاوية تخزين الصور في Supabase Storage (اختياري لرفع الصور)
+-- 5. إعداد حاوية تخزين الصور في Supabase Storage
 -- =====================================================================
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('product-images', 'product-images', true)
@@ -101,10 +99,14 @@ DROP POLICY IF EXISTS "Allow All Deletes" ON storage.objects;
 CREATE POLICY "Allow All Deletes" ON storage.objects FOR DELETE USING (bucket_id = 'product-images');
 
 -- =====================================================================
--- 6. البيانات الأولية الكاملة للمتجر (Default Seed Data)
+-- 6. تنظيف الأصناف القديمة غير المطلوبة (المخبوزات والكوكيز)
+-- =====================================================================
+DELETE FROM public.products WHERE main_category = 'bakery';
+
+-- =====================================================================
+-- 7. البيانات الأولية الكاملة للمتجر (63 صنف معتمد)
 -- =====================================================================
 
--- إعدادات المتجر الأولية
 INSERT INTO public.store_settings (
     id, store_name, store_name_en, slogan, tagline, logo_url,
     phone, whatsapp, vodafone_cash, address, announcement_text, announcement_badge, is_announcement_active
@@ -113,12 +115,12 @@ INSERT INTO public.store_settings (
     'حلواني فيستيفال',
     'Festival Pastry',
     'أصل الحلو - كل يوم عرض جديد',
-    'أفخر أنواع الحلويات الشرقية والغربية في قلب الهرم بالسمن البلدي الطبيعي 100%',
+    'أفخر أنواع الحلويات الشرقية والغربية والتورت والجاتوه في قلب الهرم بالسمن البلدي الطبيعي 100%',
     './assets/festival-logo.jpg',
     '01093916372',
     '201093916372',
     '01093916372',
-    'شارع الهرم الرئيسي - فيصل - الجيزة',
+    'الهرم - اللبيني - شارع المجزر الآلي / فرع شارع زغلول',
     'أصل الحلو - كل يوم عرض جديد! | خصومات خاصة على التورت والدست والتشكيلات الشرقية',
     'عرض اليوم',
     true
@@ -127,7 +129,6 @@ ON CONFLICT (id) DO UPDATE SET
     store_name = EXCLUDED.store_name,
     slogan = EXCLUDED.slogan;
 
--- قائمة أصناف المنيو الكاملة (69 صنفاً معتمداً)
 INSERT INTO public.products (id, name, main_category, sub_category, price, num_price, description, badge, image_url, is_available, sort_order)
 VALUES
 -- 1. الحلويات الشرقية (23 صنف)
@@ -147,16 +148,16 @@ VALUES
 ('o-14', 'مدلعـة', 'oriental', 'أصناف شرقية', '160 ج.م', 160, 'طبقات بسبوسة وكنافة وقشطة وكراميل وشوكولاتة', 'اختراع فيستيفال', 'https://talabat.dhmedia.io/image/talabat/MenuItems/مدلعة638928528936986711.jpg', true, 14),
 ('o-15', 'زنود سادة', 'oriental', 'أصناف شرقية', '170 ج.م', 170, 'أصابع زنود مقرمشة وخفيفة', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/زنود_سادة638928528973013684.jpg', true, 15),
 ('o-16', 'جلاش مكسرات', 'oriental', 'بقلاوة', '240 ج.م', 240, 'رقائق جلاش مورقة مقرمشة بالسمن والمكسرات', 'مورق', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857334/3cb7af44-3910-4c3b-adac-e289808aca01.jpg', true, 16),
-('o-17', 'بقلاوة بأنواعها', 'oriental', 'بقلاوة', '290 ج.م', 290, 'تشكيلة بقلاوة تركي ومصري بأنواعها وحشواتها الفاخرة', 'ملوكي', 'https://images.unsplash.com/photo-1519869325930-281384150729?w=600&auto=format&fit=crop&q=80', true, 17),
+('o-17', 'بقلاوة بأنواعها', 'oriental', 'بقلاوة', '290 ج.م', 290, 'تشكيلة بقلاوة تركي ومصري بأنواعها وحشواتها الفاخرة', 'ملوكي', './assets/baklava-assorted.jpg', true, 17),
 ('o-18', 'بلح الشام وصوابع زينب', 'oriental', 'أصناف شرقية', '140 ج.م', 140, 'بلح الشام المقرمش الذهبي وصوابع زينب اللذيذة', 'مقرمش', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857337/ae0e056f-f33c-455d-bcc9-9882ba3cf068.jpg', true, 18),
 ('o-19', 'نابلسية بالجبنة', 'oriental', 'كنافة', '220 ج.م', 220, 'كنافة نابلسية بالجبنة العكاوي السايحة والمطاطية', 'ساخنة', 'https://talabat.dhmedia.io/image/talabat/MenuItems/نابلسية_بالجبنة638928528960660984.jpg', true, 19),
 ('o-20', 'هريسة محشية', 'oriental', 'بسبوسة', '190 ج.م', 190, 'هريسة إسكندراني محشية مكسرات بالسمن البلدي', '', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857299/abcdf322-1073-4fa6-95d2-6993d9681bda.jpg', true, 20),
 ('o-21', 'كيلو كريمات', 'oriental', 'أصناف شرقية', '120 ج.م', 120, 'حلويات الكريمة الطازجة والغنية بالحليب', 'اقتصادي', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857341/0af6c3c0-621d-436c-9833-9012c3b913c2.jpg', true, 21),
-('o-22', 'لينزا', 'oriental', 'أصناف شرقية', '150 ج.م', 150, 'لينزا فاخرة بجوز الهند وحشوة القشطة والمربى', '', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80', true, 22),
-('o-23', 'عزيزية', 'oriental', 'أصناف شرقية', '120 ج.م', 120, 'عزيزية مكرونة بالحليب والقشطة محمرة في الفرن', '', 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=600&auto=format&fit=crop&q=80', true, 23),
+('o-22', 'لينزا', 'oriental', 'أصناف شرقية', '150 ج.م', 150, 'لينزا فاخرة بجوز الهند وحشوة القشطة والمربى', '', './assets/lenza.jpg', true, 22),
+('o-23', 'عزيزية', 'oriental', 'أصناف شرقية', '120 ج.م', 120, 'عزيزية مكرونة بالحليب والقشطة محمرة في الفرن', '', './assets/azizya.jpg', true, 23),
 
 -- 2. التورتات الدائرية وتورت الأشكال (12 صنف)
-('tc-1', 'تورتة باندة', 'circular_tortes', 'أشكال', '170 ج.م', 170, 'تورتة باندا بشكل كرتوني محبب للأطفال بطعم كريمة وشوكولاتة لذيذة', 'شكل كرتوني', 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&auto=format&fit=crop&q=80', true, 24),
+('tc-1', 'تورتة باندة', 'circular_tortes', 'أشكال', '170 ج.م', 170, 'تورتة باندا بشكل كرتوني محبب للأطفال بطعم كريمة وشوكولاتة لذيذة', 'شكل كرتوني', './assets/panda-torte.jpg', true, 24),
 ('tc-2', 'تورتة مدور مقاس 18', 'circular_tortes', 'دائري', '190 ج.م', 190, 'مقاس مناسب لـ 4 إلى 6 أفراد بتشكيلة فواكه أو شوكولاتة غنية', '', 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600&auto=format&fit=crop&q=80', true, 25),
 ('tc-3', 'تورتة مدور مقاس 20', 'circular_tortes', 'دائري', '250 ج.م', 250, 'مقاس مناسب لـ 6 إلى 8 أفراد نكهات متعددة فواكه ومكسرات', '', 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&auto=format&fit=crop&q=80', true, 26),
 ('tc-4', 'تورتة مدور مقاس 22', 'circular_tortes', 'دائري', '290 ج.م', 290, 'مقاس عائلي لـ 8 إلى 10 أفراد تشكيلات ميكس شوكولاتة وكريمة', '', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80', true, 27),
@@ -172,10 +173,10 @@ VALUES
 -- 3. تورت المناسبات والأحجام الكبيرة (6 أصناف)
 ('ts-1', 'تورتة مقاس 20×30', 'special_tortes', 'مناسبات', 'من غير صورة: 450 ج.م / بصورة: 520 ج.م', 450, 'تورتة مستطيلة للحفلات، إمكانية إضافة صورة صالحة للأكل بدقة عالية', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/WhatsApp_Image_20260210_a639065082571860855.jpeg', true, 36),
 ('ts-2', 'تورتة مقاس 30×30', 'special_tortes', 'مناسبات', 'من غير صورة: 550 ج.م / بصورة: 620 ج.م', 550, 'تورتة مربعة فخمة لأعياد الميلاد والتخرج والتفوق', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/WhatsApp_Image_20260210_a639065083501371194.jpeg', true, 37),
-('ts-3', 'تورتة مقاس 30×40', 'special_tortes', 'مناسبات', 'من غير صورة: 850 ج.م / بصورة: 920 ج.م', 850, 'حجم كبير مخصص للمناسبات والعزائم تكفي حتى 25 فرد', '', 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&auto=format&fit=crop&q=80', true, 38),
+('ts-3', 'تورتة مقاس 30×40', 'special_tortes', 'مناسبات', 'من غير صورة: 850 ج.م / بصورة: 920 ج.م', 850, 'حجم كبير مخصص للمناسبات والعزائم تكفي حتى 25 فرد', '', './assets/hero-tortes.jpg', true, 38),
 ('ts-4', 'تورتة مقاس 40×40', 'special_tortes', 'مناسبات', 'من غير صورة: 950 ج.م / بصورة: 1050 ج.م', 950, 'تورتة مربعة ضخمة تكفي حتى 35 فرد بتزيين خاص', '', 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&auto=format&fit=crop&q=80', true, 39),
 ('ts-5', 'تورتة مقاس 40×60', 'special_tortes', 'مناسبات', 'من غير صورة: 1300 ج.م / بصورة: 1400 ج.م', 1300, 'مقاس أفراح واحتفالات كبرى تكفي أكثر من 50 فرد', '', 'https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=600&auto=format&fit=crop&q=80', true, 40),
-('ts-6', 'تورتة مقاس 60×60', 'special_tortes', 'مناسبات', 'من غير صورة: 2200 ج.م / بصورة: 2300 ج.م', 2200, 'أضخم تورتة مناسبات بالهرم تكفي حتى 80 فرد', '', 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&auto=format&fit=crop&q=80', true, 41),
+('ts-6', 'تورتة مقاس 60×60', 'special_tortes', 'مناسبات', 'من غير صورة: 2200 ج.م / بصورة: 2300 ج.م', 2200, 'أضخم تورتة مناسبات بالهرم تكفي حتى 80 فرد', '', 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&auto=format&fit=crop&q=80', true, 41),
 
 -- 4. قطع الجاتوه والدست (8 أصناف)
 ('g-1', 'قطعة جاتوه لوكس', 'gateaux', 'قطع', '17 ج.م', 17, 'قطعة جاتوه كلاسيك طازجة شوكولاتة أو فانيليا أو فاكهة', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/قطعة_جاتو_لوكس638928529013180264.jpg', true, 42),
@@ -187,29 +188,21 @@ VALUES
 ('g-7', 'دستة جاتوه سوبر لوكس (12 قطعة)', 'gateaux', 'دست', '280 ج.م', 280, 'دستة سوبر فاخرة (12 قطعة) تشمل قطع السوبر والإكلير والملفيه', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دستة_جاتو_سوبر_لوكس638928529027607685.jpg', true, 48),
 ('g-8', 'دستة جاتوه اسبيشيال (12 قطعة)', 'gateaux', 'دست', '350 ج.م', 350, 'أرقى وأفخم دستة جاتوه فيستيفال مع تشكيلات أمواس وإكلير وسوبر منتقاة', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دستة_إسبيشيال638928529028112620.jpg', true, 49),
 
--- 5. المخبوزات ونواشف العيد (6 أصناف)
-('b-1', 'كيلو كحك سادة', 'bakery', 'كحك', '230 ج.م', 230, 'كحك دايب ومرمل بالسمن البلدي الطبيعي ورائحة الكحك الأصيلة', 'سمن بلدي', 'https://talabat.dhmedia.io/image/talabat/MenuItems/كعك_سادة638928528989674198.jpg', true, 50),
-('b-2', 'كيلو كحك سكر', 'bakery', 'كحك', '190 ج.م', 190, 'كحك ناعم ومغطى بالسكر البودرة الفاخر بالسمن البلدي', 'سمن بلدي', 'https://talabat.dhmedia.io/image/talabat/MenuItems/كعك_سادة638928528989674198.jpg', true, 51),
-('b-3', 'كيلو بسكوت', 'bakery', 'بسكوت', '190 ج.م', 190, 'بسكويت نشادر وماربل مقرمش وهش خفيف للشاي', 'سمن بلدي', 'https://talabat.dhmedia.io/image/talabat/MenuItems/بسكويت_سادة638928528760236759.jpg', true, 52),
-('b-4', 'كيلو سابليه', 'bakery', 'سابليه', '320 ج.م', 320, 'سابليه فرنسي فاخر محشو مربى وجناش شوكولاتة ومكسرات', 'فاخر', 'https://talabat.dhmedia.io/image/talabat/MenuItems/بيتي_فور_سابلية638928528865765569.jpg', true, 53),
-('b-5', 'كيلو بتي فور', 'bakery', 'بيتي فور', '250 ج.م', 250, 'بيتي فور مشكل فاخر بالشوكولاتة والمكسرات والفارماسيل', 'سمن بلدي', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280928999/ee1c7589-c291-41a9-8501-62aaee3bff54.jpg', true, 54),
-('b-6', 'كيلو غريبة', 'bakery', 'غريبة', '270 ج.م', 270, 'غريبة بيضاء ناعمة دايبة دوبان بالسمن البلدي ومزينة بالفستق', 'سمن بلدي', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80', true, 55),
-
--- 6. المعلبات والحلويات الباردة (14 صنف)
-('c-1', 'كب ريد فالفيت', 'canned', 'أكواب', '35 ج.م', 35, 'كب كيك ريد فالفيت فاخر بطبقات الكريمة المخفوقة الغنية', 'كوب بارد', 'https://talabat.dhmedia.io/image/talabat/MenuItems/كب_ريد_فليت638928528827773111.jpg', true, 56),
-('c-2', 'كب كنافة مانجا', 'canned', 'أكواب', '35 ج.م', 35, 'طبقات كنافة ذهبية مقرمشة مع قطع مانجو فريش وكريمة', 'الأكثر طلباً', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857316/92ba10f3-5261-4ba3-95a8-657f35e1c550.jpg', true, 57),
-('c-3', 'كب كنافة نوتيلا', 'canned', 'أكواب', '35 ج.م', 35, 'كنافة مقرمشة مغطاة بشوكولاتة نوتيلا أصلية وبندق', 'عشاق النوتيلا', 'https://talabat.dhmedia.io/image/talabat/MenuItems/بولة_كنافة_نوتيلا638928528931265705.jpg', true, 58),
-('c-4', 'علبة مدلعة كبيرة', 'canned', 'علب', '60 ج.م', 60, 'علبة حجم عائلي من المدلعة الشهيرة؛ بسبوسة وكنافة وقشطة وكراميل', 'حجم كبير', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857308/0a7e6355-2b49-4737-95f5-4c78b7b7ea01.jpg', true, 59),
-('c-5', 'علبة كنافة مانجا كبيرة', 'canned', 'علب', '70 ج.م', 70, 'علبة كبيرة تكفي العائلة من كنافة المانجو الطازجة بالكريمة الغنية', 'حجم عائلي', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857316/92ba10f3-5261-4ba3-95a8-657f35e1c550.jpg', true, 60),
-('c-6', 'ديسباسيتو كبير', 'canned', 'كيك', '70 ج.م', 70, 'كيكة الديسباسيتو البرازيلية الغارقة في صوص الشوكولاتة الغني حجم كبير', 'شوكولاتة مكثفة', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دا_سبسيتو_كبير638928528845059602.jpg', true, 61),
-('c-7', 'ديسباسيتو صغير', 'canned', 'كيك', '35 ج.م', 35, 'كيكة ديسباسيتو فردية غارقة في جناش الشوكولاتة اللذيذ', 'فردي', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دا_سبسيتو_كبير638928528845059602.jpg', true, 62),
-('c-8', 'مولتن كيك كبير', 'canned', 'كيك', '70 ج.م', 70, 'مولتن كيك دافئ غني ببركان الشوكولاتة البلجيكية السائلة حجم كبير', 'بركان شوكولاتة', 'https://talabat.dhmedia.io/image/talabat/MenuItems/مولتو_كيك638928528836258356.jpg', true, 63),
-('c-9', 'قشطوطة كبيرة', 'canned', 'أم علي', '70 ج.م', 70, 'قشطوطة الحليب والقشطة الغنية بصوصات الكراميل والمكسرات حجم كبير', 'مميز فيستيفال', 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80', true, 64),
-('c-10', 'تشيز كيك', 'canned', 'أكواب', '45 ج.م', 45, 'تشيز كيك بارد كريمي مع صوص البلوبيري أو الفراولة اللذيذ', 'بارد ولذيذ', 'https://talabat.dhmedia.io/image/talabat/MenuItems/تشيز_كيك638928528799529637.jpg', true, 65),
-('c-11', 'فادج كيك', 'canned', 'كيك', '35 ج.م', 35, 'قطعة فادج شوكولاتة كثيفة وغنية لعشاق الشوكولاتة الداكنة', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/فادج638928528886188539.jpg', true, 66),
-('c-12', 'فانوس رمضان', 'canned', 'أكواب', '40 ج.م', 40, 'تصميم فانوس مبهج محشو بطبقات الحلوى والكريمة الشهية', 'مبهج', 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop&q=80', true, 67),
-('c-13', 'ام علي مكسرات', 'canned', 'أم علي', '45 ج.م', 45, 'طاجن أم علي بالحليب الساخن والقشطة البلدية وتشكيلة مكسرات محمصة', 'طاجن ساخن', 'https://talabat.dhmedia.io/image/talabat/MenuItems/ام_على_مكسرات638928528841886244.jpg', true, 68),
-('c-14', 'ام علي سادة', 'canned', 'أم علي', '35 ج.م', 35, 'طاجن أم علي كلاسيك بالحليب المغلي ورقائق الملفيه والقشطة', 'كلاسيك', 'https://talabat.dhmedia.io/image/talabat/MenuItems/ام_على_مكسرات638928528841886244.jpg', true, 69)
+-- 5. المعلبات والحلويات الباردة (14 صنف)
+('c-1', 'كب ريد فالفيت', 'canned', 'أكواب', '35 ج.م', 35, 'كب كيك ريد فالفيت فاخر بطبقات الكريمة المخفوقة الغنية', 'كوب بارد', 'https://talabat.dhmedia.io/image/talabat/MenuItems/كب_ريد_فليت638928528827773111.jpg', true, 50),
+('c-2', 'كب كنافة مانجا', 'canned', 'أكواب', '35 ج.م', 35, 'طبقات كنافة ذهبية مقرمشة مع قطع مانجو فريش وكريمة', 'الأكثر طلباً', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857316/92ba10f3-5261-4ba3-95a8-657f35e1c550.jpg', true, 51),
+('c-3', 'كب كنافة نوتيلا', 'canned', 'أكواب', '35 ج.م', 35, 'كنافة مقرمشة مغطاة بشوكولاتة نوتيلا أصلية وبندق', 'عشاق النوتيلا', 'https://talabat.dhmedia.io/image/talabat/MenuItems/بولة_كنافة_نوتيلا638928528931265705.jpg', true, 52),
+('c-4', 'علبة مدلعة كبيرة', 'canned', 'علب', '60 ج.م', 60, 'علبة حجم عائلي من المدلعة الشهيرة؛ بسبوسة وكنافة وقشطة وكراميل', 'حجم كبير', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857308/0a7e6355-2b49-4737-95f5-4c78b7b7ea01.jpg', true, 53),
+('c-5', 'علبة كنافة مانجا كبيرة', 'canned', 'علب', '70 ج.م', 70, 'علبة كبيرة تكفي العائلة من كنافة المانجو الطازجة بالكريمة الغنية', 'حجم عائلي', 'https://talabat.dhmedia.io/image/global-menu-service/HF_EG/vendor/776568/product/2280857316/92ba10f3-5261-4ba3-95a8-657f35e1c550.jpg', true, 54),
+('c-6', 'ديسباسيتو كبير', 'canned', 'كيك', '70 ج.م', 70, 'كيكة الديسباسيتو البرازيلية الغارقة في صوص الشوكولاتة الغني حجم كبير', 'شوكولاتة مكثفة', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دا_سبسيتو_كبير638928528845059602.jpg', true, 55),
+('c-7', 'ديسباسيتو صغير', 'canned', 'كيك', '35 ج.م', 35, 'كيكة ديسباسيتو فردية غارقة في جناش الشوكولاتة اللذيذ', 'فردي', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دا_سبسيتو_كبير638928528845059602.jpg', true, 56),
+('c-8', 'مولتن كيك كبير', 'canned', 'كيك', '70 ج.م', 70, 'مولتن كيك دافئ غني ببركان الشوكولاتة البلجيكية السائلة حجم كبير', 'بركان شوكولاتة', 'https://talabat.dhmedia.io/image/talabat/MenuItems/مولتو_كيك638928528836258356.jpg', true, 57),
+('c-9', 'قشطوطة كبيرة', 'canned', 'أم علي', '70 ج.م', 70, 'قشطوطة الحليب والقشطة الغنية بصوصات الكراميل والمكسرات حجم كبير', 'مميز فيستيفال', './assets/qashtouta.jpg', true, 58),
+('c-10', 'تشيز كيك', 'canned', 'أكواب', '45 ج.م', 45, 'تشيز كيك بارد كريمي مع صوص البلوبيري أو الفراولة اللذيذ', 'بارد ولذيذ', 'https://talabat.dhmedia.io/image/talabat/MenuItems/تشيز_كيك638928528799529637.jpg', true, 59),
+('c-11', 'فادج كيك', 'canned', 'كيك', '35 ج.م', 35, 'قطعة فادج شوكولاتة كثيفة وغنية لعشاق الشوكولاتة الداكنة', '', 'https://talabat.dhmedia.io/image/talabat/MenuItems/فادج638928528886188539.jpg', true, 60),
+('c-12', 'فانوس رمضان', 'canned', 'أكواب', '40 ج.م', 40, 'تصميم فانوس مبهج محشو بطبقات الكنافة والمانجو والكريمة الشهية', 'مبهج', './assets/ramadan-cup.jpg', true, 61),
+('c-13', 'ام علي مكسرات', 'canned', 'أم علي', '45 ج.م', 45, 'طاجن أم علي بالحليب الساخن والقشطة البلدية وتشكيلة مكسرات محمصة', 'طاجن ساخن', 'https://talabat.dhmedia.io/image/talabat/MenuItems/ام_على_مكسرات638928528841886244.jpg', true, 62),
+('c-14', 'ام علي سادة', 'canned', 'أم علي', '35 ج.م', 35, 'طاجن أم علي كلاسيك بالحليب المغلي ورقائق الملفيه والقشطة', 'كلاسيك', 'https://talabat.dhmedia.io/image/talabat/MenuItems/ام_على_مكسرات638928528841886244.jpg', true, 63)
 ON CONFLICT (id) DO UPDATE SET
     name = EXCLUDED.name,
     price = EXCLUDED.price,
@@ -217,13 +210,12 @@ ON CONFLICT (id) DO UPDATE SET
     image_url = EXCLUDED.image_url;
 
 -- العروض الترويجية الأولية
-INSERT INTO public.offers (id, title, badge, description, old_price, new_price, is_active, sort_order)
+INSERT INTO public.offers (id, title, badge, description, old_price, new_price, image_url, is_active, sort_order)
 VALUES
-('offer-1', 'عرض التشكيلة الشرقية الملكية', 'خصم 15%', 'طبق مشكل شرقي فاخر بالسمن البلدي الطبيعي والمكسرات مع هدية قطعة إكلير', '260 ج.م', '220 ج.م', true, 1),
-('offer-2', 'عرض تورتة الاحتفال العائلية', 'الأكثر طلباً', 'تورتة مقاس 24 نكهات متعددة شوكولاتة وكراميل وفواكه تكفي 12 فرداً', '440 ج.م', '370 ج.م', true, 2),
-('offer-3', 'عرض دستة الجاتوه السوبر', 'عرض الويك إند', 'دستة سوبر لوكس مشكلة (أمواس، إكلير، ملفيه، وشوكولاتة بلجيكية)', '320 ج.م', '280 ج.م', true, 3)
+('offer-1', 'عرض التشكيلة الشرقية الملكية', 'خصم 15%', 'طبق مشكل شرقي فاخر بالسمن البلدي الطبيعي والمكسرات مع هدية قطعة إكلير', '260 ج.م', '220 ج.م', './assets/oriental-platter.jpg', true, 1),
+('offer-2', 'عرض تورتة الاحتفال العائلية', 'الأكثر طلباً', 'تورتة مقاس 24 نكهات متعددة شوكولاتة وكراميل وفواكه تكفي 12 فرداً', '440 ج.م', '370 ج.م', './assets/hero-tortes.jpg', true, 2),
+('offer-3', 'عرض دستة الجاتوه السوبر', 'عرض الويك إند', 'دستة سوبر لوكس مشكلة (أمواس، إكلير، ملفيه، وشوكولاتة بلجيكية)', '320 ج.م', '280 ج.م', 'https://talabat.dhmedia.io/image/talabat/MenuItems/دستة_جاتو_سوبر_لوكس638928529027607685.jpg', true, 3)
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title,
-    new_price = EXCLUDED.new_price;
-
--- تم إنشاء الجداول وتهيئتها بالكامل بنجاح!
+    new_price = EXCLUDED.new_price,
+    image_url = EXCLUDED.image_url;
