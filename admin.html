@@ -221,31 +221,31 @@
     <div class="flex-1 flex flex-col min-h-screen">
       
       <!-- Top Navbar -->
-      <header class="bg-white border-b border-gray-200 sticky top-0 z-20 px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-sm">
-        <div class="flex items-center gap-3">
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-20 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 flex-shrink-0">
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
-          <h1 id="pageTitle" class="text-lg sm:text-xl font-black text-brand-chocolate">نظرة عامة على المتجر</h1>
+          <h1 id="pageTitle" class="text-sm sm:text-xl font-black text-brand-chocolate truncate">نظرة عامة على المتجر</h1>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <!-- Instant Sync Button (One-click update) -->
-          <button onclick="triggerFullStoreSync()" id="headerSyncBtn" 
-                  class="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-sm hover:shadow-emerald-600/25 transition-all cursor-pointer">
+          <button onclick="triggerFullStoreSync()" id="headerSyncBtn"
+                  class="px-3 py-1.5 sm:px-3.5 sm:py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold rounded-xl text-[11px] sm:text-xs flex items-center gap-1.5 sm:gap-2 shadow-sm transition-all cursor-pointer whitespace-nowrap">
             <i class="fa-solid fa-arrows-rotate" id="headerSyncIcon"></i>
             <span class="hidden sm:inline">مزامنة وتحديث المتجر الآن</span>
-            <span class="sm:hidden">مزامنة المتجر</span>
+            <span class="sm:hidden">مزامنة</span>
           </button>
 
           <!-- Live Supabase Status Indicator -->
-          <div id="connectionStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-amber-50 text-amber-800 border-amber-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
-            <span id="connectionStatusText">جاري فحص الاتصال...</span>
+          <div id="connectionStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-colors bg-amber-50 text-amber-800 border-amber-200 whitespace-nowrap">
+            <span id="connectionStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse flex-shrink-0"></span>
+            <span id="connectionStatusText">جاري الفحص...</span>
           </div>
 
           <!-- Quick Store View Link -->
-          <a href="./index.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 bg-brand-cream border border-brand-gold/40 text-brand-chocolate hover:bg-brand-gold hover:text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm">
+          <a href="./index.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 bg-brand-cream border border-brand-gold/40 text-brand-chocolate hover:bg-brand-gold hover:text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm whitespace-nowrap">
             <i class="fa-solid fa-store"></i>
             <span>المتجر</span>
           </a>
@@ -611,16 +611,16 @@
               </button>
             </div>
 
-            <!-- Live Status Hero Banner -->
-            <div class="p-6 rounded-3xl bg-gradient-to-br from-emerald-900 via-[#1b4332] to-[#081c15] text-white shadow-xl border border-emerald-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Live Status Hero Banner (Dynamic) -->
+            <div id="syncHeroCard" class="p-6 rounded-3xl bg-gradient-to-br from-amber-900 via-brand-chocolate to-[#1a0f0c] text-white shadow-xl border border-amber-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
               <div class="space-y-2 text-center md:text-right">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>المتجر مربوط سحابياً بالكامل (Live Connected)</span>
+                <div id="syncHeroPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/40 text-xs font-bold">
+                  <span id="syncHeroDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span id="syncHeroPillText">جاري فحص الاتصال بالسحابة...</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-black text-white">بيانات متجرك محدثة ومتصلة سحابياً 100%</h3>
-                <p class="text-xs sm:text-sm text-emerald-100/80 max-w-xl leading-relaxed">
-                  أي تعديل تقوم به على أسعار الأصناف، توفر الحلويات، أو اللوجو يتم حفظه في قاعدة البيانات فورياً، ويظهر لجميع الزوار على صفحة المتجر في الحال دون أي خطوات إضافية!
+                <h3 id="syncHeroTitle" class="text-xl sm:text-2xl font-black text-white">جاري التحقق من حالة الربط بـ Supabase</h3>
+                <p id="syncHeroDesc" class="text-xs sm:text-sm text-amber-100/80 max-w-xl leading-relaxed">
+                  نختبر الآن الوصول الفعلي لقاعدة البيانات السحابية للتأكد من مزامنة الأسعار والصور لكل الزوار.
                 </p>
               </div>
               <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
@@ -740,7 +740,7 @@
             </div>
 
             <!-- Advanced Credentials (Hidden for Developers Only) -->
-            <details class="group bg-gray-50 rounded-2xl border border-gray-200 p-5 text-xs text-gray-600 transition-all">
+            <details id="supabaseCredentialsDetails" class="group bg-gray-50 rounded-2xl border border-gray-200 p-5 text-xs text-gray-600 transition-all">
               <summary class="font-bold text-gray-700 cursor-pointer flex items-center justify-between select-none">
                 <span class="flex items-center gap-2">
                   <i class="fa-solid fa-sliders text-brand-gold"></i>
@@ -1545,7 +1545,11 @@
         await loadProducts();
         await loadOffers();
         await checkSupabaseConnectionStatus();
-        showToast('تمت مزامنة وتحديث المتجر بنجاح! المتجر الرئيسي محدث الآن 🚀', 'success');
+        if (window.FestivalDB.cloudConnected) {
+          showToast('تمت مزامنة وتحديث المتجر سحابياً بنجاح! كل الزوار يرون أحدث الأسعار 🚀', 'success');
+        } else {
+          showToast('تعذر الاتصال بـ Supabase! التعديلات محفوظة في هذا المتصفح فقط حالياً ⚠️', 'error');
+        }
       } catch (err) {
         showToast('تنبيه أثناء المزامنة: ' + (err.message || 'يرجى مراجعة الاتصال'), 'error');
       } finally {
@@ -1576,12 +1580,36 @@
       text.textContent = 'جاري فحص السحابة...';
 
       const res = await window.FestivalDB.testConnection();
+      const dot = document.getElementById('connectionStatusDot');
+      const heroCard = document.getElementById('syncHeroCard');
+      const heroPill = document.getElementById('syncHeroPill');
+      const heroDot = document.getElementById('syncHeroDot');
+      const heroPillText = document.getElementById('syncHeroPillText');
+      const heroTitle = document.getElementById('syncHeroTitle');
+      const heroDesc = document.getElementById('syncHeroDesc');
+      const credsDetails = document.getElementById('supabaseCredentialsDetails');
+
       if (res && res.success) {
-        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-emerald-50 text-emerald-800 border-emerald-200";
-        text.textContent = 'متصل سحابياً بالمتجر ✅';
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-colors bg-emerald-50 text-emerald-800 border-emerald-200 whitespace-nowrap";
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0";
+        text.textContent = 'متصل سحابياً ✅';
+        if (heroCard) heroCard.className = "p-6 rounded-3xl bg-gradient-to-br from-emerald-900 via-[#1b4332] to-[#081c15] text-white shadow-xl border border-emerald-500/30 flex flex-col md:flex-row items-center justify-between gap-6";
+        if (heroPill) heroPill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold";
+        if (heroDot) heroDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+        if (heroPillText) heroPillText.textContent = "المتجر مربوط سحابياً بالكامل (Live Connected)";
+        if (heroTitle) heroTitle.textContent = "بيانات متجرك محدثة ومتصلة سحابياً 100%";
+        if (heroDesc) heroDesc.textContent = "أي تعديل تقوم به على أسعار الأصناف، الصور، أو العروض يتم حفظه في Supabase فورياً ويظهر لجميع الزوار على كل الأجهزة.";
       } else {
-        badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors bg-rose-50 text-rose-800 border-rose-200";
-        text.textContent = 'تعذر الاتصال بـ Supabase (وضع محلي)';
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-colors bg-rose-50 text-rose-800 border-rose-200 whitespace-nowrap";
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-rose-500 flex-shrink-0";
+        text.textContent = 'وضع محلي ⚠️';
+        if (heroCard) heroCard.className = "p-6 rounded-3xl bg-gradient-to-br from-rose-950 via-[#4a1019] to-[#26070c] text-white shadow-xl border border-rose-500/40 flex flex-col md:flex-row items-center justify-between gap-6";
+        if (heroPill) heroPill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40 text-xs font-bold";
+        if (heroDot) heroDot.className = "w-2.5 h-2.5 rounded-full bg-rose-400";
+        if (heroPillText) heroPillText.textContent = "غير متصل بـ Supabase (وضع محلي فقط)";
+        if (heroTitle) heroTitle.textContent = "قاعدة البيانات السحابية غير متاحة حالياً";
+        if (heroDesc) heroDesc.textContent = "المشروع الحالي على Supabase لا يستجيب (متوقف أو الرابط غير صحيح). أي تعديل الآن يُحفظ في هذا المتصفح فقط ولن يظهر للزوار على أجهزة أخرى. افتح إعدادات الربط بالأسفل وأدخل Project URL و Anon Key الشغالين.";
+        if (credsDetails) credsDetails.open = true;
       }
     }
 
